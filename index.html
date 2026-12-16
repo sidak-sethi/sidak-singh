@@ -220,9 +220,64 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
 .closing .signature { margin-top: 3.5rem; font-size: clamp(2.6rem, 5vw, 4rem); color: var(--white); }
 .colophon { position: relative; z-index: 2; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; max-width: var(--max); margin: clamp(4rem, 8vw, 6rem) auto 0; padding: 1.25rem var(--gutter) 0; border-top: 1px solid var(--rule); color: var(--dim); }
 
+/* ---------------- Chapters ---------------- */
+.chapter { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(3.5rem, 8vh, 6rem) 0; border-top: 1px solid var(--rule); position: relative; }
+.chapter .block-head { margin-bottom: clamp(1.75rem, 5vh, 3.25rem); }
+.chapter .big { font-size: clamp(2.3rem, 5.2vw, 4.6rem); }
+.chap { display: block; }
+.chap b { display: block; color: var(--white); font-weight: 600; margin-top: .45rem; letter-spacing: .2em; }
+
+.rail { position: fixed; right: clamp(.75rem, 2vw, 1.75rem); top: 50%; transform: translateY(-50%); z-index: 30; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; font-family: var(--wide); }
+.rail a { display: flex; align-items: center; justify-content: flex-end; gap: .7rem; text-decoration: none; color: var(--dim); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; padding: .25rem 0; }
+.rail .nm { opacity: 0; transform: translateX(.4rem); transition: opacity .25s, transform .25s; white-space: nowrap; }
+.rail .num { width: 2.2rem; text-align: right; font-stretch: 112%; }
+.rail a:hover .nm, .rail a:focus-visible .nm { opacity: 1; transform: none; }
+.rail a[aria-current="true"] { color: var(--white); }
+.rail a[aria-current="true"] .num::before { content: "\2723"; color: var(--sage); margin-right: .45rem; }
+
+/* Experience as a 2 x 2 ledger so the chapter fits one screen */
+#record .ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); }
+#record .ledger > li { display: block; padding: clamp(1rem, 2.4vh, 1.75rem) 0; border-top: 1px solid var(--rule); border-bottom: 0; }
+#record .ledger h3 { font-size: clamp(1.35rem, 2.3vw, 2rem); margin: .55rem 0 .9rem; }
+#record .ledger .role { margin-top: .35rem; }
+#record .ledger ul li { font-size: 1.02rem; padding-bottom: .45rem; }
+
+/* Projects: pinned stage, one project per screen of scroll */
+.scrolly { position: relative; }
+.scrolly .sticky { position: relative; }
+.pstage { position: relative; }
+.proj { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.proj h3 { margin: .6rem 0 .7rem; font-family: var(--wide); text-transform: uppercase; font-weight: 800; font-size: clamp(2rem, 3.8vw, 3.4rem); line-height: .98; }
+.proj .dek { font-style: italic; font-size: 1.25rem; line-height: 1.4; margin: 0 0 1rem; max-width: 30ch; }
+.proj p.body { color: #CFCEC8; margin: 0 0 1.25rem; max-width: 44ch; }
+.proj .facts { margin-bottom: 1.25rem; }
+.pcount { display: flex; gap: 1.25rem; margin-top: clamp(1.5rem, 4vh, 2.5rem); font-family: var(--wide); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); list-style: none; padding: 0; }
+.pcount li { padding-top: .6rem; border-top: 1px solid var(--rule); flex: 1; transition: color .3s, border-color .3s; }
+.pcount li.on { color: var(--white); border-top-color: var(--sage); }
+.steps { display: none; }
+
+@media (min-width: 901px) and (min-height: 640px) {
+  html { scroll-snap-type: y mandatory; }
+  .hero, .chapter, .closing, .step { scroll-snap-align: start; }
+  .scrolly { height: calc(var(--n) * 100svh); padding: 0; justify-content: flex-start; }
+  .scrolly .sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(3.5rem, 8vh, 6rem) 0; }
+  .steps { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .step { height: 100svh; }
+  .pstage { display: grid; }
+  .proj { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(28px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.1,1), visibility 0s .55s; }
+  .proj.on { opacity: 1; visibility: visible; transform: none; transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.1,1), visibility 0s; }
+}
+@media (max-width: 900px), (max-height: 639px) {
+  .rail { display: none; }
+  .proj { padding: 2.5rem 0; border-top: 1px solid var(--rule); }
+  .proj:first-child { border-top: 0; padding-top: 0; }
+  .pcount { display: none; }
+  #record .ledger { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------------- Responsive ---------------- */
 @media (max-width: 900px) {
-  .block-head, .game-grid, .plate, .split, .ledger > li, .cards { grid-template-columns: minmax(0, 1fr); }
+  .block-head, .game-grid, .plate, .split, .ledger > li, .cards, .proj { grid-template-columns: minmax(0, 1fr); }
   .ledger time { padding-top: 0; }
 }
 @media (max-width: 640px) {
@@ -241,11 +296,14 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
   .js .arches .base path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
   .js .motto span, .js .hero-name, .js .feats { animation: none; opacity: 1; transform: none; }
   .btn { transition: none; }
+  .proj, .proj.on { transform: none !important; transition: none !important; }
+  .rail .nm { transition: none; }
 }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#F2F1EC" stroke-width="0.8" opacity=".35"/></pattern></defs></svg>
 <a class="skip" href="#record">Skip to experience</a>
 
 <header class="hero" id="top">
@@ -268,7 +326,7 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
       </ul>
     </div>
     <div>
-      <span class="label">Correspondence</span>
+      <span class="label">Chapter VII &nbsp;✣&nbsp; Correspondence</span>
       <ul>
         <li style="--i:0"><a href="mailto:sidaksingh00006@gmail.com">write to me</a></li>
         <li style="--i:1"><a href="Sidak_Singh.pdf" download>curriculum vitae</a></li>
@@ -289,9 +347,19 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
   </div>
 </header>
 
+<ol class="rail" aria-label="Chapters">
+  <li><a href="#top" data-ch="top"><span class="nm">Cover</span><span class="num">I</span></a></li>
+  <li><a href="#about" data-ch="about"><span class="nm">About</span><span class="num">II</span></a></li>
+  <li><a href="#record" data-ch="record"><span class="nm">Experience</span><span class="num">III</span></a></li>
+  <li><a href="#work" data-ch="work"><span class="nm">Projects</span><span class="num">IV</span></a></li>
+  <li><a href="#game" data-ch="game"><span class="nm">The firewall</span><span class="num">V</span></a></li>
+  <li><a href="#honours" data-ch="honours"><span class="nm">Honours</span><span class="num">VI</span></a></li>
+  <li><a href="#contact" data-ch="contact"><span class="nm">Contact</span><span class="num">VII</span></a></li>
+</ol>
 <main>
-  <section class="block intro" aria-label="Introduction">
+  <section class="chapter intro" id="about" aria-label="About">
     <div class="wrap">
+      <span class="label chap" style="margin-bottom:1.5rem">Chapter II</span>
       <p class="lead">I'm Sidak, a third-year computer science student at VIT Chennai with four internships behind me.</p>
       <p class="sub">I've built production backend services at Novamind Tech, run deep learning and reinforcement learning research at IIT Mandi, built financial data pipelines at Bluestock Fintech, and co-founded two startups. I'm looking for a software engineering internship for summer 2027, or remote and part-time work now.</p>
       <div class="actions">
@@ -301,10 +369,10 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
     </div>
   </section>
 
-  <section class="block" id="record" aria-labelledby="rec-head">
+  <section class="chapter" id="record" aria-labelledby="rec-head">
     <div class="wrap">
       <div class="block-head">
-        <span class="label">The record</span>
+        <span class="label chap">Chapter III<b>The record</b></span>
         <h2 class="big" id="rec-head"><b>Where</b> <i>I've worked</i></h2>
       </div>
       <ol class="ledger" reversed>
@@ -320,14 +388,23 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
     </div>
   </section>
 
-  <section class="block" id="work" aria-labelledby="work-head">
-    <div class="wrap">
-      <div class="block-head">
-        <span class="label">Repertoire</span>
-        <h2 class="big" id="work-head"><b>Things</b> <i>I've built</i></h2>
-      </div>
-      <div class="cards">
-        <article class="card" id="lightyear">
+  <section class="chapter scrolly" id="work" aria-labelledby="work-head" style="--n:4">
+    <div class="sticky">
+      <div class="wrap">
+        <div class="block-head">
+          <span class="label chap">Chapter IV<b>Repertoire</b></span>
+          <h2 class="big" id="work-head"><b>Things</b> <i>I've built</i></h2>
+        </div>
+        <div class="pstage">
+        <article class="proj on" id="lightyear" data-proj="0">
+          <div>
+          <span class="label">Co-founder, backend &nbsp; Live</span>
+          <h3>Lightyear</h3>
+          <p class="dek">A non-custodial trading terminal for Solana.</p>
+          <p class="body">I built the Go backend: Jupiter-routed swaps, wallet-signature verification, and order-size and price-impact limits checked before anything is submitted.</p>
+          <dl class="facts"><dt>Stack</dt><dd>Go, Next.js, PostgreSQL, Docker</dd></dl>
+          <a class="more" href="https://github.com/sidak-sethi">See the code</a>
+          </div>
           <figure class="frame"><div class="art" tabindex="0"><svg viewBox="0 0 600 300" role="img" aria-labelledby="f1">
               <title id="f1">A swap is routed through Jupiter, then must pass checks on order size, price impact and signature before reaching Solana.</title>
               <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="fill"/></marker></defs>
@@ -345,17 +422,19 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
               <circle class="s" cx="556" cy="150" r="32"/><circle class="s" cx="556" cy="150" r="27"/>
               <text x="556" y="155" text-anchor="middle" font-size="12" font-weight="700">SOLANA</text>
             </svg></div><figcaption><span>Three checks before every swap reaches the chain.</span><span>Fig. 1</span></figcaption></figure>
-          <span class="label">Co-founder, backend &nbsp; Live</span>
-          <h3>Lightyear</h3>
-          <p class="dek">A non-custodial trading terminal for Solana.</p>
-          <p class="body">I built the Go backend: Jupiter-routed swaps, wallet-signature verification, and order-size and price-impact limits checked before anything is submitted.</p>
-          <dl class="facts"><dt>Stack</dt><dd>Go, Next.js, PostgreSQL, Docker</dd></dl>
-          <a class="more" href="https://github.com/sidak-sethi">See the code</a>
         </article>
-        <article class="card" id="sentinelvault">
+        <article class="proj" id="sentinelvault" data-proj="1">
+          <div>
+          <span class="label">Co-builder</span>
+          <h3>SentinelVault</h3>
+          <p class="dek">A hardware firewall for crypto transactions.</p>
+          <p class="body">An air-gapped device with a trusted display, PIN and physical approval, an ML risk engine, on-device TinyML anomaly detection, replay checks and secure-element signing.</p>
+          <dl class="facts"><dt>Stack</dt><dd>TinyML, Node.js, cryptography, hardware</dd></dl>
+          <a class="more" href="https://github.com/sidak-sethi">See the code</a>
+          </div>
           <figure class="frame"><div class="art" tabindex="0"><svg viewBox="0 0 600 310" role="img" aria-labelledby="f2">
               <title id="f2">Online, a wallet builds the transaction and an ML engine scores it. Across an air gap, the device displays it, runs anomaly and replay checks, asks for a PIN and a press, then signs in a secure element.</title>
-              <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#F2F1EC" stroke-width="0.8" opacity=".35"/></pattern></defs>
+              
               <text class="d" x="20" y="26" letter-spacing="2">ONLINE</text>
               <rect class="s" x="20" y="44" width="176" height="60"/><text x="108" y="70" text-anchor="middle" font-weight="700" font-size="14">WALLET</text><text class="d" x="108" y="88" text-anchor="middle">builds the transaction</text>
               <line class="s" x1="108" y1="104" x2="108" y2="132"/>
@@ -371,14 +450,16 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
               <rect class="g" x="320" y="168" width="240" height="40" rx="20"/><text class="gt" x="440" y="193" text-anchor="middle" font-weight="700" font-size="13">PIN + PHYSICAL PRESS</text>
               <rect x="320" y="224" width="240" height="44" class="fill"/><text x="440" y="251" text-anchor="middle" font-weight="700" font-size="13" style="fill:#000">SECURE ELEMENT SIGNS</text>
             </svg></div><figcaption><span>Nothing is signed until a person has seen it.</span><span>Fig. 2</span></figcaption></figure>
-          <span class="label">Co-builder</span>
-          <h3>SentinelVault</h3>
-          <p class="dek">A hardware firewall for crypto transactions.</p>
-          <p class="body">An air-gapped device with a trusted display, PIN and physical approval, an ML risk engine, on-device TinyML anomaly detection, replay checks and secure-element signing.</p>
-          <dl class="facts"><dt>Stack</dt><dd>TinyML, Node.js, cryptography, hardware</dd></dl>
-          <a class="more" href="https://github.com/sidak-sethi">See the code</a>
         </article>
-        <article class="card" id="loco">
+        <article class="proj" id="loco" data-proj="2">
+          <div>
+          <span class="label">Computer vision &nbsp; 95% accuracy</span>
+          <h3>Loco Pilot Monitoring</h3>
+          <p class="dek">Real-time safety monitoring for Indian Railways cabs.</p>
+          <p class="body">Detects hand signals and safety violations, judges each one inside a GPS-anchored time window with state-machine logic, and writes its own Excel reports.</p>
+          <dl class="facts"><dt>Stack</dt><dd>Python, YOLOv8, MediaPipe, OpenCV, Tesseract OCR</dd></dl>
+          <a class="more" href="https://github.com/sidak-sethi">See the code</a>
+          </div>
           <figure class="frame"><div class="art" tabindex="0"><svg viewBox="0 0 600 230" role="img" aria-labelledby="f3">
               <title id="f3">A timeline from 60 seconds before to 20 seconds after a GPS anchor. Detections inside the window count; one outside is ignored.</title>
               <rect class="hatch" x="60" y="60" width="440" height="96"/>
@@ -396,14 +477,16 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
               <text class="d" x="545" y="86" text-anchor="middle">ignored</text>
               <text class="d" x="280" y="218" text-anchor="middle">Counted: 60 s before to 20 s after the anchor</text>
             </svg></div><figcaption><span>Judged in place, not just in time.</span><span>Fig. 3</span></figcaption></figure>
-          <span class="label">Computer vision &nbsp; 95% accuracy</span>
-          <h3>Loco Pilot Monitoring</h3>
-          <p class="dek">Real-time safety monitoring for Indian Railways cabs.</p>
-          <p class="body">Detects hand signals and safety violations, judges each one inside a GPS-anchored time window with state-machine logic, and writes its own Excel reports.</p>
-          <dl class="facts"><dt>Stack</dt><dd>Python, YOLOv8, MediaPipe, OpenCV, Tesseract OCR</dd></dl>
-          <a class="more" href="https://github.com/sidak-sethi">See the code</a>
         </article>
-        <article class="card" id="contracts">
+        <article class="proj" id="contracts" data-proj="3">
+          <div>
+          <span class="label">Machine learning</span>
+          <h3>Smart Contract Rating</h3>
+          <p class="dek">Scoring Solidity contracts for vulnerabilities.</p>
+          <p class="body">An ML pipeline that combines static analysis of the code with patterns detected on-chain into a single vulnerability score.</p>
+          <dl class="facts"><dt>Stack</dt><dd>Python, Solidity, Web3.py, machine learning</dd></dl>
+          <a class="more" href="https://github.com/sidak-sethi">See the code</a>
+          </div>
           <figure class="frame"><div class="art" tabindex="0"><svg viewBox="0 0 600 220" role="img" aria-labelledby="f4">
               <title id="f4">Static analysis and on-chain patterns both feed an ML model, which outputs a vulnerability score from low to high.</title>
               <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="fill"/></marker></defs>
@@ -421,21 +504,18 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
               <text class="d" x="404" y="142">low</text><text class="d" x="584" y="142" text-anchor="end">high</text>
               <text class="d" x="404" y="190">Illustrative score</text>
             </svg></div><figcaption><span>Two readings are harder to fool than one.</span><span>Fig. 4</span></figcaption></figure>
-          <span class="label">Machine learning</span>
-          <h3>Smart Contract Rating</h3>
-          <p class="dek">Scoring Solidity contracts for vulnerabilities.</p>
-          <p class="body">An ML pipeline that combines static analysis of the code with patterns detected on-chain into a single vulnerability score.</p>
-          <dl class="facts"><dt>Stack</dt><dd>Python, Solidity, Web3.py, machine learning</dd></dl>
-          <a class="more" href="https://github.com/sidak-sethi">See the code</a>
         </article>
+        </div>
+        <ol class="pcount" aria-hidden="true"><li data-dot="0" class=on>I &nbsp;Lightyear</li><li data-dot="1">II &nbsp;SentinelVault</li><li data-dot="2">III &nbsp;Loco Pilot</li><li data-dot="3">IV &nbsp;Contract Rating</li></ol>
       </div>
     </div>
+    <div class="steps" aria-hidden="true"><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
   </section>
 
-  <section class="block" id="game" aria-labelledby="game-head">
+  <section class="chapter" id="game" aria-labelledby="game-head">
     <div class="wrap">
       <div class="block-head">
-        <span class="label">A diversion</span>
+        <span class="label chap">Chapter V<b>A diversion</b></span>
         <h2 class="big" id="game-head"><b>Be the</b> <i>firewall</i></h2>
       </div>
       <div class="game-grid">
@@ -463,8 +543,10 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
     </div>
   </section>
 
-  <section class="block" id="honours" aria-label="Honours and toolkit">
-    <div class="wrap split">
+  <section class="chapter" id="honours" aria-label="Honours and toolkit">
+    <div class="wrap">
+      <span class="label chap" style="margin-bottom:2rem">Chapter VI<b>Recognition</b></span>
+      <div class="split">
       <div>
         <h2 class="big"><b>Hon</b><i>ours</i></h2>
         <ul class="honours">
@@ -485,6 +567,7 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
           <dt>AI and ML</dt><dd>TensorFlow, YOLOv8, OpenCV, NumPy, pandas, LLM workflows</dd>
           <dt>Chain and hardware</dt><dd>Solana, Solidity, Web3.js, Ethers.js, STM32, ESP32, Arduino</dd>
         </dl>
+      </div>
       </div>
     </div>
   </section>
@@ -546,6 +629,35 @@ section.block { padding: clamp(5rem, 11vw, 9rem) 0; border-top: 1px solid var(--
       host.addEventListener("pointerleave", function () { lamp.setAttribute("cx", -999); lamp.setAttribute("cy", -999); });
     });
   }
+
+  /* ---------------- Chapters: rail and pinned projects ---------------- */
+  var railLinks = document.querySelectorAll(".rail a");
+  var chapterIds = ["top", "about", "record", "work", "game", "honours", "contact"];
+  var chapters = chapterIds.map(function (id) { return document.getElementById(id); });
+  var scrolly = document.querySelector(".scrolly"), projs = document.querySelectorAll(".proj"), dots = document.querySelectorAll("[data-dot]");
+  var pinned = window.matchMedia("(min-width: 901px) and (min-height: 640px)");
+  var lastProj = -1;
+  function onScroll() {
+    var mid = window.innerHeight * 0.45, cur = 0;
+    chapters.forEach(function (c, i) { if (c && c.getBoundingClientRect().top <= mid) cur = i; });
+    railLinks.forEach(function (a, i) { a.setAttribute("aria-current", i === cur ? "true" : "false"); });
+    if (!pinned.matches) return;
+    var r = scrolly.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.max(0, Math.min(projs.length - 1, Math.floor((-r.top + vh * 0.5) / vh)));
+    if (p !== lastProj) {
+      lastProj = p;
+      projs.forEach(function (el, i) { el.classList.toggle("on", i === p); el.setAttribute("aria-hidden", i === p ? "false" : "true"); });
+      dots.forEach(function (d, i) { d.classList.toggle("on", i === p); });
+    }
+  }
+  function resetProjects() {
+    lastProj = -1;
+    if (!pinned.matches) projs.forEach(function (el) { el.classList.add("on"); el.removeAttribute("aria-hidden"); });
+    onScroll();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  pinned.addEventListener ? pinned.addEventListener("change", resetProjects) : pinned.addListener(resetProjects);
+  resetProjects();
 
   /* ---------------- The firewall game ---------------- */
   var game = document.querySelector("[data-game]");
