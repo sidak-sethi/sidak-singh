@@ -83,15 +83,27 @@ button { font: inherit; color: inherit; }
 .menu a { padding: .9rem 1rem; text-decoration: none; font-family: var(--wide); font-weight: 600; font-size: 1.05rem; border-bottom: 1px solid var(--rule); }
 .menu a:last-child { border-bottom: 0; color: var(--sage); }
 
-/* The pull cord: switches the lamp */
-.cord { position: fixed; top: 0; right: clamp(.9rem, 2.2vw, 1.9rem); z-index: 60; width: 2.25rem; height: 15rem; padding: 0; border: 0; background: none; cursor: grab; display: flex; flex-direction: column; align-items: center; }
-.cord .line { width: 1.5px; flex: 1; background: linear-gradient(#5B5A55, #B9B6AC); transform-origin: top; transition: transform .45s cubic-bezier(.3,1.6,.4,1); }
-.cord .knob { width: .9rem; height: 1.6rem; border-radius: .45rem .45rem .7rem .7rem; background: radial-gradient(circle at 35% 30%, #F4D58C, var(--brass) 55%, #7A5A1E); box-shadow: 0 0 18px rgba(var(--glow), .45); transition: transform .45s cubic-bezier(.3,1.6,.4,1), box-shadow .3s; }
-.cord .hint { position: absolute; bottom: -1.6rem; font-family: var(--wide); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); white-space: nowrap; transition: opacity .4s; }
-.cord.pulled .line { transform: scaleY(1.12); }
-.cord.pulled .knob { transform: translateY(1.8rem); }
-body:not(.lamp) .cord .knob { box-shadow: none; filter: saturate(.6) brightness(.8); }
+/* The pull cord: drag it down to switch the lamp */
+.cord { position: fixed; top: 0; right: clamp(.9rem, 2.2vw, 1.9rem); z-index: 60; width: 2.5rem; height: 15rem; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; --pull: 0px; --tilt: 0deg; transform-origin: 50% 0; rotate: var(--tilt); transition: rotate .9s cubic-bezier(.2,1.9,.4,1); }
+.cord .line { position: absolute; top: 0; left: 50%; width: 1.5px; margin-left: -.75px; height: calc(100% - 1.6rem + var(--pull)); background: linear-gradient(#4A4944, #B9B6AC); transition: height .75s cubic-bezier(.25,1.8,.4,1); }
+.cord .knob { position: absolute; left: 50%; top: calc(100% - 1.6rem + var(--pull)); width: .9rem; height: 1.6rem; margin-left: -.45rem; border-radius: .45rem .45rem .7rem .7rem; background: radial-gradient(circle at 35% 30%, #F4D58C, var(--brass) 55%, #7A5A1E); box-shadow: 0 0 18px rgba(var(--glow), .45); transition: top .75s cubic-bezier(.25,1.8,.4,1), box-shadow .3s, filter .3s, scale .2s; }
+.cord .hint { position: absolute; left: 50%; top: calc(100% + .45rem + var(--pull)); translate: -50% 0; font-family: var(--wide); font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); white-space: nowrap; transition: opacity .4s, top .75s cubic-bezier(.25,1.8,.4,1); pointer-events: none; }
+.cord:hover .knob, .cord:focus-visible .knob { box-shadow: 0 0 26px rgba(var(--glow), .8); scale: 1.08; }
+.cord.dragging { cursor: grabbing; transition: none; }
+.cord.dragging .line, .cord.dragging .knob, .cord.dragging .hint { transition: none; }
+.cord.armed .knob { box-shadow: 0 0 34px rgba(var(--glow), 1); scale: 1.15; }
+.cord.swing { animation: sway 1.6s cubic-bezier(.3,.7,.4,1); }
+@keyframes sway { 0% { transform: rotate(0); } 18% { transform: rotate(4deg); } 40% { transform: rotate(-3deg); } 62% { transform: rotate(1.6deg); } 82% { transform: rotate(-.6deg); } 100% { transform: rotate(0); } }
+body:not(.lamp) .cord .knob { box-shadow: 0 0 10px rgba(var(--glow), .25); filter: saturate(.7) brightness(.85); }
 .cord.used .hint { opacity: 0; }
+@media (hover: hover) { .cord:hover .hint { opacity: 1; } }
+
+/* Lights off: the page goes dark and the cursor carries a torch */
+.veil { position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: 0; transition: opacity .7s ease; background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 45%), rgba(0,0,0,0) 0, rgba(0,0,0,.25) 45%, rgba(0,0,0,.9) 100%); }
+body:not(.lamp) .veil { opacity: 1; }
+@media (hover: none) { .veil { background: radial-gradient(circle 70vmax at 50% 45%, rgba(0,0,0,.15), rgba(0,0,0,.7)); } }
+body.flicker .veil { animation: flick .7s steps(1, end); }
+@keyframes flick { 0% { opacity: 1; } 14% { opacity: .2; } 28% { opacity: .85; } 42% { opacity: .1; } 56% { opacity: .55; } 70%, 100% { opacity: 0; } }
 
 /* ---------------- Hero ---------------- */
 .hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: stretch; padding-top: var(--nav); }
@@ -123,7 +135,8 @@ body.lamp .arches .base path { stroke: rgba(242,241,236,.14); }
 .feats { list-style: none; margin: clamp(2rem, 5vh, 3rem) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 0; font-family: var(--wide); font-weight: 500; font-stretch: 112%; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
 .feats li + li::before { content: "\2723"; color: var(--sage); margin: 0 .9em; letter-spacing: 0; }
 
-.portrait { position: relative; align-self: end; margin: 0; justify-self: center; width: min(100%, 30rem); }
+.portrait { position: relative; align-self: end; margin: 0 0 clamp(2rem, 9vh, 5.5rem); justify-self: center; width: min(100%, 29rem); }
+.portrait img { -webkit-mask-image: linear-gradient(#000 72%, transparent) !important; mask-image: linear-gradient(#000 72%, transparent) !important; }
 .portrait .arch { position: absolute; inset: 0 6% 0; border: 1px solid rgba(242,241,236,.28); border-bottom: 0; border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
 .portrait .arch::after { content: ""; position: absolute; inset: .55rem; border: 1px solid rgba(242,241,236,.12); border-bottom: 0; border-radius: inherit; }
 .portrait .glow { position: absolute; inset: 8% 10% 0; border-radius: 50% 50% 0 0 / 34% 34% 0 0; background: radial-gradient(70% 55% at 50% 38%, rgba(var(--glow), .42), rgba(var(--glow), .08) 60%, transparent 80%); opacity: .25; transition: opacity 1s; }
@@ -192,23 +205,30 @@ body.lamp .portrait img { filter: brightness(1.02) contrast(1.05) drop-shadow(0 
 .doors-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 6vh, 4rem); }
 .doors-head h2 { margin: .9rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 2.9rem); line-height: 1.05; letter-spacing: -.02em; }
 .doors-head p { margin: 0; color: var(--dim); max-width: 34ch; }
-.hall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); transform-origin: 50% 45%; transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .7s .2s; }
+.hall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); max-width: calc(4 * 25.5svh + 6rem); margin: 0 auto; transform-origin: 50% 45%; transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .7s .2s; }
 .hall.enter { opacity: 0; }
 .door { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
-.door .frame, .door .light, .door .leaf, .door .handle { display: block; }
-.door .frame { position: relative; aspect-ratio: 5 / 9; perspective: 1100px; }
+.door .frame, .door .light, .door .leaf, .door .handle, .door .aura { display: block; }
+.door .aura { position: absolute; inset: -12% -22% -4%; z-index: -1; border-radius: 50% 50% 30% 30% / 40% 40% 20% 20%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 80%, white 10%), transparent); filter: blur(28px); opacity: .32; transition: opacity .6s, transform .6s; pointer-events: none; }
+.door:hover .aura, .door:focus-visible .aura { opacity: .8; transform: scale(1.05); }
+.door.open .aura { opacity: 1; transform: scale(1.12); }
+body:not(.lamp) .door .aura { opacity: .65; }
+body:not(.lamp) .door:hover .aura { opacity: 1; }
+.door .frame { position: relative; aspect-ratio: 5 / 9; perspective: 1100px; isolation: isolate; }
 .door .frame::before { content: ""; position: absolute; inset: -.6rem -.6rem 0; border: 1px solid #3A3A37; border-bottom: 0; border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
-.door .light { position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: radial-gradient(80% 60% at 50% 40%, rgba(255,236,196,.95), rgba(var(--glow), .55) 45%, #1A140B 85%); overflow: hidden; }
+.door .light { position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: radial-gradient(80% 60% at 40% 42%, #FFF3DC, color-mix(in srgb, var(--c) 55%, #FFE2B0) 32%, color-mix(in srgb, var(--c) 70%, #000) 72%, #0B0A08 100%); box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 0 50px -6px var(--c); overflow: hidden; }
 .door .leaf { position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 30% 30% 0 0; background: var(--c); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.4,0,.2,1), filter .4s; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 -40px 60px rgba(0,0,0,.35); overflow: hidden; }
 .door .leaf::before { content: ""; position: absolute; inset: 9% 12% 6%; border-radius: 50% 50% 0 0 / 26% 26% 0 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 1px, transparent 1px 9px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
 .door .leaf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255,255,255,.12), transparent 40%, rgba(0,0,0,.25)); }
 .door .handle { position: absolute; right: 13%; top: 54%; width: 22%; height: 7%; z-index: 2; }
 .door .handle::before { content: ""; position: absolute; left: 0; right: 0; top: 30%; height: 34%; border-radius: 99px; background: linear-gradient(#F6DC98, var(--brass) 60%, #8A6522); box-shadow: 0 2px 4px rgba(0,0,0,.4); }
 .door .handle::after { content: ""; position: absolute; right: 8%; top: 85%; width: 26%; height: 110%; border-radius: 40% 40% 50% 50%; background: linear-gradient(#E9C979, #9A7329); }
-.door .plate { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--rule); }
+.door .plate { display: flex; flex-direction: column; gap: .3rem; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--rule); }
+.door .plate { border-top-color: color-mix(in srgb, var(--c) 45%, var(--rule)); }
 .door .plate b { font-family: var(--wide); font-weight: 700; font-size: clamp(1rem, 1.4vw, 1.2rem); letter-spacing: -.01em; }
 .door .plate span { font-family: var(--wide); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
-.door:hover .leaf, .door:focus-visible .leaf { transform: rotateY(-22deg); }
+.door .leaf { transform: rotateY(-14deg); }
+.door:hover .leaf, .door:focus-visible .leaf { transform: rotateY(-40deg); }
 .door.open .leaf { transform: rotateY(-104deg); filter: brightness(.6); }
 .door:focus-visible { outline: none; }
 .door:focus-visible .frame::before { border-color: var(--sage); }
@@ -217,9 +237,26 @@ body.lamp .portrait img { filter: brightness(1.02) contrast(1.05) drop-shadow(0 
 .room { position: fixed; inset: 0; z-index: 70; background: var(--ink); overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .room.open { opacity: 1; visibility: visible; transition: opacity .6s .15s, visibility 0s; }
 .room::before { content: ""; position: fixed; inset: 0; background: radial-gradient(60vw 50vh at 30% 0%, color-mix(in srgb, var(--c, #333) 40%, transparent), transparent 70%); pointer-events: none; }
-.room-inner { position: relative; max-width: var(--max); margin: 0 auto; padding: calc(var(--nav) + 2rem) var(--gutter) 3rem; min-height: 100%; display: flex; flex-direction: column; }
-.room-card { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--rule); border-radius: 1.25rem; background: rgba(18,18,17,.82); transform: translateY(24px); transition: transform .7s .2s cubic-bezier(.2,.7,.1,1); }
-.room.open .room-card { transform: none; }
+.room-inner { position: relative; max-width: var(--max); margin: 0 auto; padding: calc(var(--nav) + 1rem) var(--gutter) 0; min-height: 100%; display: flex; flex-direction: column; }
+.room-body { display: grid; transform: translateY(24px); transition: opacity .2s, transform .7s .2s cubic-bezier(.2,.7,.1,1); }
+.room.open .room-body { transform: none; }
+.room-hero { min-height: calc(100svh - var(--nav) - 8.5rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--rule); border-radius: 1.25rem; background: rgba(18,18,17,.82); }
+.room .accent { color: color-mix(in srgb, var(--c) 45%, var(--white)); }
+.more-hint { margin-top: 1.75rem; }
+.rs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.25rem, 4vw, 3.5rem); padding: clamp(2.75rem, 7vh, 4.5rem) clamp(.25rem, 3vw, 3rem); border-bottom: 1px solid var(--rule); }
+.rs h3 { margin: .7rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(1.45rem, 2.5vw, 2.1rem); line-height: 1.08; letter-spacing: -.02em; max-width: 16ch; }
+.rs p { margin: 0 0 1rem; color: var(--soft); max-width: 60ch; }
+.rs p:last-child { margin-bottom: 0; }
+.cards { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.cards li { padding: 1.1rem 1.2rem; border: 1px solid var(--rule); border-radius: .85rem; background: rgba(255,255,255,.025); }
+.cards b { display: block; margin-bottom: .3rem; font-family: var(--wide); font-weight: 600; font-size: 1rem; }
+.cards span { display: block; color: var(--soft); font-size: .98rem; line-height: 1.5; }
+.cards.steps { counter-reset: st; }
+.cards.steps b::before { counter-increment: st; content: counter(st); display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .6rem; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--c) 60%, var(--white)); font-size: .72rem; vertical-align: .1em; }
+.stats { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.stats b { display: block; font-family: var(--wide); font-weight: 700; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -.02em; line-height: 1.1; }
+.stats span { font-family: var(--wide); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.rs .diagram { margin-top: 1.25rem; }
 .room h2 { margin: .7rem 0 .5rem; font-family: var(--wide); font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -.025em; }
 .room .dek { margin: 0 0 1rem; font-style: italic; font-size: 1.2rem; color: var(--soft); }
 .room p.body { margin: 0 0 1.25rem; color: var(--soft); max-width: 46ch; }
@@ -245,6 +282,13 @@ body.lamp .portrait img { filter: brightness(1.02) contrast(1.05) drop-shadow(0 
 .diagram svg .hatch { fill: url(#hatch); }
 .screen figcaption { margin-top: .9rem; font-style: italic; color: var(--dim); font-size: .95rem; text-align: center; }
 
+/* ---------------- Chapters: one screen each on desktop ---------------- */
+@media (min-width: 901px) and (min-height: 620px) {
+  .chapter { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav) + 1.5rem); padding-bottom: 2rem; }
+  .chapter > .wrap { width: 100%; }
+  .doors-sec .doors-head { margin-bottom: clamp(1.75rem, 4.5vh, 3rem); }
+}
+
 /* ---------------- Honours ---------------- */
 .honours-sec { border-top: 1px solid var(--rule); padding: clamp(5rem, 11vh, 7rem) 0; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 6rem); }
@@ -261,38 +305,45 @@ body.lamp .portrait img { filter: brightness(1.02) contrast(1.05) drop-shadow(0 
 .kit dd { margin: 0; color: var(--soft); font-size: 1rem; }
 
 /* ---------------- Closing ---------------- */
-.closing { position: relative; overflow: hidden; border-top: 1px solid var(--rule); padding: clamp(6rem, 14vh, 9rem) 0 2rem; }
+.closing { position: relative; overflow: hidden; border-top: 1px solid var(--rule); padding: clamp(5rem, 12vh, 8rem) 0 1.5rem; }
 .closing::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50vw 50vh at 20% 30%, rgba(var(--glow), .12), transparent 70%); opacity: 0; transition: opacity 1s; pointer-events: none; }
 body.lamp .closing::before { opacity: 1; }
 .closing .wrap { position: relative; z-index: 2; }
-.closing h2 { margin: 1.4rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(2.6rem, 7.4vw, 6.6rem); line-height: .98; letter-spacing: -.035em; }
+.closing h2 { margin: 1.2rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(2.4rem, 5.8vw, 5.2rem); line-height: .98; letter-spacing: -.035em; }
 .closing h2 span { display: block; color: #5F5E59; }
-.closing p { max-width: 40ch; color: var(--soft); margin: 1.75rem 0 2rem; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
-.closing .signature { font-family: var(--script); font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; margin-top: 3.5rem; }
-.foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: clamp(4rem, 9vh, 6rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.foot ul { list-style: none; margin: .7rem 0 0; padding: 0; font-family: var(--wide); font-size: .92rem; line-height: 1.9; }
-.foot a { text-decoration: none; color: var(--soft); }
-.foot a:hover { color: var(--white); }
-.colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; color: var(--dim); }
+.closing-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+.closing p { max-width: 40ch; color: var(--soft); margin: 0 0 1.75rem; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
+.closing .signature { font-family: var(--script); font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; margin: 2rem 0 0; color: var(--dim); }
+.reach { margin: 0; border-top: 1px solid var(--rule); }
+.reach div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: .95rem 0; border-bottom: 1px solid var(--rule); }
+.reach dt { font-family: var(--wide); font-weight: 600; font-stretch: 112%; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.reach dd { margin: 0; font-family: var(--wide); font-size: .98rem; overflow-wrap: anywhere; }
+.reach a { text-decoration: none; border-bottom: 1px solid #4A4A46; transition: border-color .2s, color .2s; }
+.reach a:hover { color: var(--sage); border-color: var(--sage); }
+.bar { position: relative; z-index: 2; width: calc(100% - 2 * var(--gutter)); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 2rem; max-width: calc(var(--max) - 2 * var(--gutter)); margin: clamp(2.5rem, 6vh, 4rem) auto 0; padding: 1.1rem 0 0; border-top: 1px solid var(--rule); font-family: var(--wide); font-size: .78rem; color: var(--dim); }
+.bar a { text-decoration: none; color: var(--soft); }
+.bar a:hover { color: var(--white); }
+.bar nav { display: flex; gap: 1.5rem; }
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1080px) { .links { display: none; } .menu-btn { display: inline-block; } .clock { margin-right: 2.5rem; } }
 @media (max-width: 900px) {
-  .hero-grid, .story-grid, .room-card, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .story-grid, .room-hero, .rs, .split, .closing-grid { grid-template-columns: minmax(0, 1fr); }
+  .room-hero { min-height: 0; }
   .hero-grid { align-items: start; }
   .hero-copy { padding-bottom: 0; }
-  .portrait { order: -1; justify-self: start; width: min(62%, 15rem); margin-top: 1.25rem; }
+  .portrait { order: -1; justify-self: start; width: min(62%, 15rem); margin: 1.25rem 0 0; }
   .hero-copy { padding-top: 1rem; }
   .tag { bottom: 8%; font-size: .66rem; }
   .tag { left: 0; }
   .hall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; }
-  .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .scroll-cue { display: none; }
   .room-nav .label { display: none; }
 }
 @media (max-width: 560px) {
   .clock { display: none; }
   .menu-btn { margin-right: 2.75rem; }
+  .cord .hint { left: auto; right: -.2rem; translate: none; }
   .cord { height: 7rem; }
   .hero-actions > * { flex: 1 1 auto; justify-content: center; }
   .feats { flex-direction: column; gap: .55rem; }
@@ -300,8 +351,9 @@ body.lamp .closing::before { opacity: 1; }
   .kit div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .honours li { flex-direction: column; gap: .15rem; }
   .honours span { text-align: left; }
-  .foot { grid-template-columns: minmax(0, 1fr); }
+  .reach div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   .door .plate { flex-direction: column; gap: .2rem; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -309,12 +361,15 @@ body.lamp .closing::before { opacity: 1; }
   .js .hero-copy > *, .js .portrait { animation: none; opacity: 1; transform: none; }
   .status::before { animation: none; }
   .flip.out, .flip.in { animation: none; }
-  .hall, .door .leaf, .era, .era.on, .year span, .room, .room-card, .cord .line, .cord .knob { transition: none !important; }
+  .hall, .door .leaf, .era, .era.on, .year span, .room, .room-body, .cord, .cord .line, .cord .knob, .door .aura { transition: none !important; }
+  .cord.swing { animation: none; }
+  body.flicker .veil { animation: none; }
 }
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="lamp">
+<script>try { if (localStorage.getItem("sidak-lamp") === "off") document.body.classList.remove("lamp"); } catch (e) {}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#F2F1EC" stroke-width="0.8" opacity=".35"/></pattern><radialGradient id="lamp-g"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient></defs></svg>
 <a class="skip" href="#story">Skip to my story</a>
 
@@ -339,8 +394,9 @@ body.lamp .closing::before { opacity: 1; }
 </nav>
 
 <button class="cord" type="button" aria-pressed="true" aria-label="Lamp: on. Pull to switch it off" data-cord>
-  <span class="line"></span><span class="knob"></span><span class="hint">pull</span>
+  <span class="line"></span><span class="knob"></span><span class="hint">pull down</span>
 </button>
+<div class="veil" aria-hidden="true" data-veil></div>
 
 <section class="hero" id="top" aria-label="Introduction">
   <svg class="arches" aria-hidden="true" data-arches><defs><mask id="lamp"><rect width="100%" height="100%" fill="#000"/><circle data-lamp r="260" cx="-999" cy="-999" fill="url(#lamp-g)"/></mask></defs><g class="base"></g><g class="lit" mask="url(#lamp)"></g></svg>
@@ -409,7 +465,7 @@ body.lamp .closing::before { opacity: 1; }
     </div>
   </section>
 
-  <section class="doors-sec" id="work" aria-labelledby="work-head">
+  <section class="doors-sec chapter" id="work" aria-labelledby="work-head">
     <div class="wrap">
       <div class="doors-head">
         <div>
@@ -419,15 +475,15 @@ body.lamp .closing::before { opacity: 1; }
         <p>Each one opens onto the project: what it does, how it's built, and the code.</p>
       </div>
       <div class="hall" data-hall>
-        <button class="door" type="button" data-door="0" style="--c:#2C4A7C" aria-haspopup="dialog"><span class="frame"><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Lightyear</b><span>Trading · live</span></span></button>
-        <button class="door" type="button" data-door="1" style="--c:#56405F" aria-haspopup="dialog"><span class="frame"><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>SentinelVault</b><span>Hardware security</span></span></button>
-        <button class="door" type="button" data-door="2" style="--c:#6F8F6A" aria-haspopup="dialog"><span class="frame"><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Loco Pilot</b><span>Computer vision</span></span></button>
-        <button class="door" type="button" data-door="3" style="--c:#B0552C" aria-haspopup="dialog"><span class="frame"><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Contract Rating</b><span>ML · Solidity</span></span></button>
+        <button class="door" type="button" data-door="0" style="--c:#2C4A7C" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Lightyear</b><span>Trading · live</span></span></button>
+        <button class="door" type="button" data-door="1" style="--c:#56405F" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>SentinelVault</b><span>Hardware security</span></span></button>
+        <button class="door" type="button" data-door="2" style="--c:#6F8F6A" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Loco Pilot</b><span>Computer vision</span></span></button>
+        <button class="door" type="button" data-door="3" style="--c:#B0552C" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Contract Rating</b><span>ML · Solidity</span></span></button>
       </div>
     </div>
   </section>
 
-  <section class="honours-sec" id="honours" aria-label="Honours and toolkit">
+  <section class="honours-sec chapter" id="honours" aria-label="Honours and toolkit">
     <div class="wrap split">
       <div>
         <span class="label">Recognition</span>
@@ -455,29 +511,38 @@ body.lamp .closing::before { opacity: 1; }
   </section>
 </main>
 
-<footer class="closing" id="contact">
+<footer class="closing chapter" id="contact">
   <svg class="arches" aria-hidden="true" data-arches><defs><mask id="lamp2"><rect width="100%" height="100%" fill="#000"/><circle data-lamp r="260" cx="-999" cy="-999" fill="url(#lamp-g)"/></mask></defs><g class="base"></g><g class="lit" mask="url(#lamp2)"></g></svg>
   <div class="wrap">
     <span class="status">Open to internships · Summer 2027</span>
     <h2>Hiring for summer 2027?<span>Let's build it together.</span></h2>
-    <p>I'm looking for a software engineering internship for summer 2027, or remote, part-time work now. Tell me what you're building and I'll reply within a day.</p>
-    <div class="hero-actions">
-      <a class="pill" href="mailto:sidaksingh00006@gmail.com">Write to me <i aria-hidden="true">→</i></a>
-      <a class="ghost" href="Sidak_Singh.pdf" download>Download CV</a>
+    <div class="closing-grid">
+      <div>
+        <p>I'm looking for a software engineering internship for summer 2027, or remote, part-time work now. Tell me what you're building and I'll reply within a day.</p>
+        <div class="hero-actions">
+          <a class="pill" href="mailto:sidaksingh00006@gmail.com">Write to me <i aria-hidden="true">→</i></a>
+          <a class="ghost" href="Sidak_Singh.pdf" download>Download CV</a>
+        </div>
+        <p class="signature" aria-label="Signed, Sidak Singh">Sidak Singh</p>
+      </div>
+      <dl class="reach">
+        <div><dt>Email</dt><dd><a href="mailto:sidaksingh00006@gmail.com">sidaksingh00006@gmail.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sidak-sethi">in/sidak-sethi</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/sidak-sethi">sidak-sethi</a></dd></div>
+        <div><dt>Live work</dt><dd><a href="https://lightyear.up.railway.app/">lightyear.up.railway.app</a></dd></div>
+        <div><dt>Based in</dt><dd>Chennai, India · <span data-time2>--:--</span> IST</dd></div>
+      </dl>
     </div>
-    <div class="foot">
-      <div><span class="label">Reach me</span><ul><li><a href="mailto:sidaksingh00006@gmail.com">sidaksingh00006@gmail.com</a></li><li><a href="https://www.linkedin.com/in/sidak-sethi">LinkedIn</a></li><li><a href="https://github.com/sidak-sethi">GitHub</a></li></ul></div>
-      <div><span class="label">Navigate</span><ul><li><a href="#story">My story</a></li><li><a href="#work">Projects</a></li><li><a href="#honours">Honours</a></li></ul></div>
-      <div><span class="label">Status</span><ul><li>Open to internships, summer 2027</li><li>Chennai, India</li><li><a href="https://lightyear.up.railway.app/">Lightyear is live</a></li></ul></div>
-    </div>
-    <p class="signature" aria-label="Signed, Sidak Singh">Sidak Singh</p>
-    <div class="colophon label"><span>Chennai, India</span><span>Verify first, then trust</span></div>
+  </div>
+  <div class="bar">
+    <span>© 2026 Sidak Singh</span>
+    <nav aria-label="Footer"><a href="#story">My story</a><a href="#work">Projects</a><a href="#honours">Honours</a><a href="#top">Back to top</a></nav>
   </div>
 </footer>
 
 <div class="room" role="dialog" aria-modal="true" aria-labelledby="room-title" data-room hidden>
   <div class="room-inner">
-    <div class="room-card" data-room-card></div>
+    <div class="room-body" data-room-card></div>
     <div class="room-nav">
       <button class="ghost" type="button" data-back>← Back to the arches</button>
       <span class="label" data-room-count></span>
@@ -487,97 +552,215 @@ body.lamp .closing::before { opacity: 1; }
 </div>
 
 <template id="p0">
-  <div>
-    <span class="label">Co-founder, backend · Live</span>
-    <h2 id="room-title">Lightyear</h2>
-    <p class="dek">A non-custodial trading terminal for Solana.</p>
-    <p class="body">Trade on-chain from one screen while your wallet keeps the keys. I built the Go backend: Jupiter-routed swaps, wallet-signature verification, and order-size and price-impact limits checked before anything is submitted.</p>
-    <ul class="chips"><li>Go</li><li>Next.js</li><li>PostgreSQL</li><li>Docker</li><li>Solana</li></ul>
-    <div class="room-links"><a class="pill" href="https://lightyear.up.railway.app/">Visit Lightyear <i aria-hidden="true">→</i></a><a class="ghost" href="https://github.com/sidak-sethi/Lightyear">See the code</a></div>
+  <div class="room-hero">
+    <div>
+      <span class="label accent">Co-founder, backend · Live</span>
+      <h2 id="room-title">Lightyear</h2>
+      <p class="dek">A non-custodial trading terminal for Solana.</p>
+      <p class="body">Trade on-chain from one screen while your wallet keeps the keys. I built the Go backend: Jupiter-routed swaps, wallet-signature verification, and order-size and price-impact limits checked before anything is submitted.</p>
+      <ul class="chips"><li>Go</li><li>Next.js</li><li>PostgreSQL</li><li>Docker Compose</li><li>Railway</li></ul>
+      <div class="room-links"><a class="pill" href="https://lightyear.up.railway.app/">Visit Lightyear <i aria-hidden="true">→</i></a><a class="ghost" href="https://github.com/sidak-sethi/Lightyear">See the code</a></div>
+      <p class="label more-hint">Scroll for how it works</p>
+    </div>
+    <figure class="screen"><div class="monitor"><img src="assets/img/lightyear.webp" width="1200" height="749" alt="Lightyear's landing page: a large Lightyear wordmark, a short description, Launch app and Explore buttons, and a ticker of live token prices." loading="lazy"></div><div class="stand"></div><div class="base"></div><figcaption>lightyear.up.railway.app, live</figcaption></figure>
   </div>
-  <figure class="screen"><div class="monitor"><img src="assets/img/lightyear.webp" width="1200" height="749" alt="Lightyear's landing page: a large Lightyear wordmark, a short description, Launch app and Explore buttons, and a ticker of live token prices." loading="lazy"></div><div class="stand"></div><div class="base"></div><figcaption>lightyear.up.railway.app, live</figcaption></figure>
+  <section class="rs">
+    <div><span class="label accent">The problem</span><h3>Six tabs to make one trade.</h3></div>
+    <div>
+      <p>An on-chain trade usually means a price site, a screener, a chart, a DEX tab and a wallet pop-up, all open at once. Lightyear puts markets, the chart, the swap ticket and your order history on one screen, on desktop, tablet and phone.</p>
+      <p>It is non-custodial. You connect a wallet you already use, such as Phantom or Solflare, or get an embedded one when you sign in, and you prove it's yours by signing one free message. Lightyear prepares the swap; it never holds your keys or your funds.</p>
+    </div>
+  </section>
+  <section class="rs">
+    <div><span class="label accent">Review before you sign</span><h3>One order, split in the open.</h3></div>
+    <div>
+      <p>Orders route through Jupiter across Solana's pools. Before the wallet signs, the ticket shows the route, the minimum you'll receive, the price impact and the network fee. Quotes last 30 seconds and can be used once, and prices are pinned to the Solana block they were computed at.</p>
+      <div class="diagram"><svg viewBox="0 0 600 300" role="img" aria-labelledby="f1">
+        <title id="f1">A swap is routed through Jupiter, then must pass checks on order size, price impact and signature before reaching Solana.</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="fill"/></marker></defs>
+        <rect class="s" x="10" y="122" width="116" height="56"/><text x="68" y="146" text-anchor="middle" font-weight="700" font-size="14">SWAP</text><text class="d" x="68" y="164" text-anchor="middle">from the user</text>
+        <line class="s" x1="126" y1="150" x2="154" y2="150" marker-end="url(#ar)"/>
+        <rect class="s" x="158" y="122" width="116" height="56"/><text x="216" y="146" text-anchor="middle" font-weight="700" font-size="14">ROUTE</text><text class="d" x="216" y="164" text-anchor="middle">via Jupiter</text>
+        <path class="s" d="M274 150 H294 V54 H314 M294 150 H314 M294 150 V246 H314"/>
+        <g font-size="14" font-weight="600">
+          <rect class="g" x="314" y="32" width="160" height="44" rx="22"/><text class="gt" x="334" y="59">✓</text><text x="354" y="59">ORDER SIZE</text>
+          <rect class="g" x="314" y="128" width="160" height="44" rx="22"/><text class="gt" x="334" y="155">✓</text><text x="354" y="155">PRICE IMPACT</text>
+          <rect class="g" x="314" y="224" width="160" height="44" rx="22"/><text class="gt" x="334" y="251">✓</text><text x="354" y="251">SIGNATURE</text>
+        </g>
+        <path class="s" d="M474 54 H494 V150 M474 150 H494 M474 246 H494 V150"/>
+        <line class="s" x1="494" y1="150" x2="520" y2="150" marker-end="url(#ar)"/>
+        <circle class="s" cx="556" cy="150" r="32"/><circle class="s" cx="556" cy="150" r="27"/>
+        <text x="556" y="155" text-anchor="middle" font-size="12" font-weight="700">SOLANA</text>
+      </svg></div>
+    </div>
+  </section>
+  <section class="rs">
+    <div><span class="label accent">What the Go backend checks</span><h3>Nothing is sent until four checks pass.</h3></div>
+    <div>
+      <p>When you approve, your wallet signs the transaction. Before sending it to Solana, the backend reads it part by part to make sure it is exactly the swap you reviewed.</p>
+      <ol class="cards steps">
+        <li><b>The payer is your verified wallet</b><span>The fee payer must be a wallet you proved you control.</span></li>
+        <li><b>The blockhash is the one we built</b><span>It ties the transaction to this order and sets when it expires.</span></li>
+        <li><b>It calls the Jupiter program</b><span>Wallets may add guard instructions; they may not swap the swap.</span></li>
+        <li><b>Every signature verifies</b><span>Each one is checked against the exact message bytes, then sent and tracked until it confirms.</span></li>
+      </ol>
+      <ul class="stats"><li><b>Size-capped</b><span>every order</span></li><li><b>Confirm</b><span>high price impact</span></li><li><b>Refused</b><span>extreme price impact</span></li></ul>
+    </div>
+  </section>
 </template>
 
 <template id="p1">
-  <div>
-    <span class="label">Co-builder · Hardware security</span>
-    <h2 id="room-title">SentinelVault</h2>
-    <p class="dek">A hardware firewall for crypto transactions.</p>
-    <p class="body">An air-gapped device with a trusted display, PIN and physical approval, a backend ML risk engine, on-device TinyML anomaly detection, replay checks and secure-element signing.</p>
-    <ul class="chips"><li>TinyML</li><li>Node.js</li><li>Cryptography</li><li>Hardware</li></ul>
-    <div class="room-links"><a class="ghost" href="https://github.com/hana-20092006/sentinel-vault-mic">See the code</a></div>
+  <div class="room-hero">
+    <div>
+      <span class="label accent">Co-builder · Hardware security</span>
+      <h2 id="room-title">SentinelVault</h2>
+      <p class="dek">A hardware firewall for crypto transactions.</p>
+      <p class="body">An air-gapped device with a trusted display, PIN and physical approval, a backend ML risk engine, on-device TinyML anomaly detection, replay checks and secure-element signing.</p>
+      <ul class="chips"><li>TinyML</li><li>Node.js</li><li>Cryptography</li><li>Hardware</li></ul>
+      <div class="room-links"><a class="ghost" href="https://github.com/hana-20092006/sentinel-vault-mic">See the code</a></div>
+      <p class="label more-hint">Scroll for how it works</p>
+    </div>
+    <figure class="screen"><div class="diagram"><svg viewBox="0 0 600 310" role="img" aria-labelledby="f2">
+      <title id="f2">Online, a wallet builds the transaction and an ML engine scores it. Across an air gap, the device displays it, runs anomaly and replay checks, asks for a PIN and a press, then signs in a secure element.</title>
+      <text class="d" x="20" y="26" letter-spacing="2">ONLINE</text>
+      <rect class="s" x="20" y="44" width="176" height="60"/><text x="108" y="70" text-anchor="middle" font-weight="700" font-size="14">WALLET</text><text class="d" x="108" y="88" text-anchor="middle">builds the transaction</text>
+      <line class="s" x1="108" y1="104" x2="108" y2="132"/>
+      <rect class="s" x="20" y="132" width="176" height="60"/><text x="108" y="158" text-anchor="middle" font-weight="700" font-size="14">ML RISK ENGINE</text><text class="d" x="108" y="176" text-anchor="middle">scores it</text>
+      <rect class="hatch" x="236" y="16" width="28" height="270"/>
+      <line class="s" x1="236" y1="16" x2="236" y2="286"/><line class="s" x1="264" y1="16" x2="264" y2="286"/>
+      <text class="d" x="250" y="304" text-anchor="middle">air gap</text>
+      <text class="d" x="300" y="26" letter-spacing="2">ON THE DEVICE</text>
+      <rect class="s" x="300" y="36" width="280" height="250" rx="14"/>
+      <rect class="s" x="320" y="54" width="240" height="44"/><text x="440" y="81" text-anchor="middle" font-weight="600" font-size="14">TRUSTED DISPLAY</text>
+      <text x="330" y="126" font-size="13">✣ TinyML anomaly check</text>
+      <text x="330" y="150" font-size="13">✣ Replay check</text>
+      <rect class="g" x="320" y="168" width="240" height="40" rx="20"/><text class="gt" x="440" y="193" text-anchor="middle" font-weight="700" font-size="13">PIN + PHYSICAL PRESS</text>
+      <rect x="320" y="224" width="240" height="44" class="fill"/><text x="440" y="251" text-anchor="middle" font-weight="700" font-size="13" style="fill:#000">SECURE ELEMENT SIGNS</text>
+    </svg></div><figcaption>Nothing is signed until a person has seen it.</figcaption></figure>
   </div>
-  <figure class="screen"><div class="diagram"><svg viewBox="0 0 600 310" role="img" aria-labelledby="f2">
-    <title id="f2">Online, a wallet builds the transaction and an ML engine scores it. Across an air gap, the device displays it, runs anomaly and replay checks, asks for a PIN and a press, then signs in a secure element.</title>
-    <text class="d" x="20" y="26" letter-spacing="2">ONLINE</text>
-    <rect class="s" x="20" y="44" width="176" height="60"/><text x="108" y="70" text-anchor="middle" font-weight="700" font-size="14">WALLET</text><text class="d" x="108" y="88" text-anchor="middle">builds the transaction</text>
-    <line class="s" x1="108" y1="104" x2="108" y2="132"/>
-    <rect class="s" x="20" y="132" width="176" height="60"/><text x="108" y="158" text-anchor="middle" font-weight="700" font-size="14">ML RISK ENGINE</text><text class="d" x="108" y="176" text-anchor="middle">scores it</text>
-    <rect class="hatch" x="236" y="16" width="28" height="270"/>
-    <line class="s" x1="236" y1="16" x2="236" y2="286"/><line class="s" x1="264" y1="16" x2="264" y2="286"/>
-    <text class="d" x="250" y="304" text-anchor="middle">air gap</text>
-    <text class="d" x="300" y="26" letter-spacing="2">ON THE DEVICE</text>
-    <rect class="s" x="300" y="36" width="280" height="250" rx="14"/>
-    <rect class="s" x="320" y="54" width="240" height="44"/><text x="440" y="81" text-anchor="middle" font-weight="600" font-size="14">TRUSTED DISPLAY</text>
-    <text x="330" y="126" font-size="13">✣ TinyML anomaly check</text>
-    <text x="330" y="150" font-size="13">✣ Replay check</text>
-    <rect class="g" x="320" y="168" width="240" height="40" rx="20"/><text class="gt" x="440" y="193" text-anchor="middle" font-weight="700" font-size="13">PIN + PHYSICAL PRESS</text>
-    <rect x="320" y="224" width="240" height="44" class="fill"/><text x="440" y="251" text-anchor="middle" font-weight="700" font-size="13" style="fill:#000">SECURE ELEMENT SIGNS</text>
-  </svg></div><figcaption>Nothing is signed until a person has seen it.</figcaption></figure>
+  <section class="rs">
+    <div><span class="label accent">Why it exists</span><h3>Approve what you actually see.</h3></div>
+    <div>
+      <p>On an ordinary computer, the transaction you approve is whatever the screen shows, and that screen runs on the same machine as anything malicious on it. SentinelVault moves the final decision to a separate device that never goes online, with its own trusted display.</p>
+    </div>
+  </section>
+  <section class="rs">
+    <div><span class="label accent">Two sides of an air gap</span><h3>Scored online. Decided offline.</h3></div>
+    <div>
+      <p>Online, the wallet builds the transaction and a backend ML risk engine scores it. The transaction then crosses the air gap to the device, where every remaining check happens without a network connection.</p>
+    </div>
+  </section>
+  <section class="rs">
+    <div><span class="label accent">On the device</span><h3>Five steps before a signature.</h3></div>
+    <div>
+      <ol class="cards steps">
+        <li><b>Trusted display</b><span>Shows the transaction on the device's own screen.</span></li>
+        <li><b>TinyML anomaly check</b><span>An on-device model flags transactions that look unusual.</span></li>
+        <li><b>Replay check</b><span>Catches a transaction that is being sent again.</span></li>
+        <li><b>PIN and physical press</b><span>A person has to approve it with a PIN and a button.</span></li>
+        <li><b>Secure-element signing</b><span>The signature is made inside the secure element.</span></li>
+      </ol>
+      <p style="margin-top:1.25rem">A team project; the code lives on a teammate's GitHub.</p>
+    </div>
+  </section>
 </template>
 
 <template id="p2">
-  <div>
-    <span class="label">Computer vision · 95% accuracy</span>
-    <h2 id="room-title">Loco Pilot Monitoring</h2>
-    <p class="dek">Real-time safety monitoring for Indian Railways cabs.</p>
-    <p class="body">Detects hand signals and safety violations with 95% accuracy, judges each one inside a GPS-anchored time window with state-machine logic, and writes its own Excel reports.</p>
-    <ul class="chips"><li>Python</li><li>YOLOv8</li><li>MediaPipe</li><li>OpenCV</li><li>Tesseract OCR</li></ul>
-    <div class="room-links"><a class="ghost" href="https://github.com/sidak-sethi/CVVRS">See the code</a></div>
+  <div class="room-hero">
+    <div>
+      <span class="label accent">Computer vision · 95% accuracy</span>
+      <h2 id="room-title">Loco Pilot Monitoring</h2>
+      <p class="dek">Real-time safety monitoring for Indian Railways cabs.</p>
+      <p class="body">Detects hand signals and safety violations with 95% accuracy, judges each one inside a GPS-anchored time window with state-machine logic, and writes its own Excel reports.</p>
+      <ul class="chips"><li>Python</li><li>YOLOv8</li><li>MediaPipe</li><li>OpenCV</li><li>Tesseract OCR</li></ul>
+      <div class="room-links"><a class="ghost" href="https://github.com/sidak-sethi/CVVRS">See the code</a></div>
+      <p class="label more-hint">Scroll for how it works</p>
+    </div>
+    <figure class="screen"><div class="diagram"><svg viewBox="0 0 600 230" role="img" aria-labelledby="f3">
+      <title id="f3">A timeline from 60 seconds before to 20 seconds after a GPS anchor. Detections inside the window count; one outside is ignored.</title>
+      <rect class="hatch" x="60" y="60" width="440" height="96"/>
+      <rect class="s" x="60" y="60" width="440" height="96"/>
+      <line class="s" x1="20" y1="156" x2="580" y2="156"/>
+      <g class="d" text-anchor="middle"><text x="60" y="184">−60 s</text><text x="170" y="184">−40 s</text><text x="280" y="184">−20 s</text><text x="500" y="184">+20 s</text></g>
+      <line class="g" x1="390" y1="34" x2="390" y2="156" stroke-width="2"/>
+      <circle class="g" cx="390" cy="30" r="7"/>
+      <text class="gt" x="390" y="14" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5">GPS ANCHOR</text>
+      <text class="gt" x="390" y="184" text-anchor="middle" font-size="12" font-weight="700">0</text>
+      <circle cx="150" cy="108" r="8" class="fill"/><circle cx="300" cy="94" r="8" class="fill"/><circle cx="455" cy="118" r="8" class="fill"/>
+      <circle class="s" cx="545" cy="106" r="8" stroke-dasharray="3 3"/>
+      <text class="d" x="545" y="86" text-anchor="middle">ignored</text>
+      <text class="d" x="280" y="218" text-anchor="middle">Counted: 60 s before to 20 s after the anchor</text>
+    </svg></div><figcaption>Judged in place, not just in time.</figcaption></figure>
   </div>
-  <figure class="screen"><div class="diagram"><svg viewBox="0 0 600 230" role="img" aria-labelledby="f3">
-    <title id="f3">A timeline from 60 seconds before to 20 seconds after a GPS anchor. Detections inside the window count; one outside is ignored.</title>
-    <rect class="hatch" x="60" y="60" width="440" height="96"/>
-    <rect class="s" x="60" y="60" width="440" height="96"/>
-    <line class="s" x1="20" y1="156" x2="580" y2="156"/>
-    <g class="d" text-anchor="middle"><text x="60" y="184">−60 s</text><text x="170" y="184">−40 s</text><text x="280" y="184">−20 s</text><text x="500" y="184">+20 s</text></g>
-    <line class="g" x1="390" y1="34" x2="390" y2="156" stroke-width="2"/>
-    <circle class="g" cx="390" cy="30" r="7"/>
-    <text class="gt" x="390" y="14" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5">GPS ANCHOR</text>
-    <text class="gt" x="390" y="184" text-anchor="middle" font-size="12" font-weight="700">0</text>
-    <circle cx="150" cy="108" r="8" class="fill"/><circle cx="300" cy="94" r="8" class="fill"/><circle cx="455" cy="118" r="8" class="fill"/>
-    <circle class="s" cx="545" cy="106" r="8" stroke-dasharray="3 3"/>
-    <text class="d" x="545" y="86" text-anchor="middle">ignored</text>
-    <text class="d" x="280" y="218" text-anchor="middle">Counted: 60 s before to 20 s after the anchor</text>
-  </svg></div><figcaption>Judged in place, not just in time.</figcaption></figure>
+  <section class="rs">
+    <div><span class="label accent">What it watches</span><h3>Hand signals and safety violations, in real time.</h3></div>
+    <div>
+      <p>The system runs computer vision over cab video and picks out a loco pilot's hand signals and any safety violations as they happen, with 95% accuracy. It is built in Python with YOLOv8 and MediaPipe for detection, OpenCV for the video, and Tesseract OCR to read text in the frames.</p>
+      <ul class="stats"><li><b>95%</b><span>detection accuracy</span></li><li><b>Real time</b><span>on live video</span></li></ul>
+    </div>
+  </section>
+  <section class="rs">
+    <div><span class="label accent">Where it counts</span><h3>Judged against the route, not just the clock.</h3></div>
+    <div>
+      <p>A detection only counts if it happens in the right place. Each one is checked inside a window anchored to a GPS point on the route, from 60 seconds before it to 20 seconds after. Anything outside the window is ignored.</p>
+      <ul class="stats"><li><b>−60 s</b><span>window opens</span></li><li><b>+20 s</b><span>window closes</span></li></ul>
+    </div>
+  </section>
+  <section class="rs">
+    <div><span class="label accent">What it produces</span><h3>A state machine, then a report.</h3></div>
+    <div>
+      <p>State-machine logic tracks each expected signal through its window and decides whether it was given. The results are written to Excel reports automatically, ready to review.</p>
+    </div>
+  </section>
 </template>
 
 <template id="p3">
-  <div>
-    <span class="label">Machine learning · Solidity</span>
-    <h2 id="room-title">Smart Contract Rating</h2>
-    <p class="dek">Scoring Solidity contracts for vulnerabilities.</p>
-    <p class="body">An ML pipeline that combines static analysis of the code with patterns detected on-chain into a single vulnerability score.</p>
-    <ul class="chips"><li>Python</li><li>Solidity</li><li>Static analysis</li><li>Machine learning</li></ul>
-    <div class="room-links"><a class="ghost" href="https://github.com/sidak-sethi/Smart-contract-rating-system">See the code</a></div>
+  <div class="room-hero">
+    <div>
+      <span class="label accent">Machine learning · Solidity</span>
+      <h2 id="room-title">Smart Contract Rating</h2>
+      <p class="dek">Scoring Solidity contracts for vulnerabilities.</p>
+      <p class="body">An ML pipeline that combines static analysis of the code with patterns detected on-chain into a single vulnerability score.</p>
+      <ul class="chips"><li>Python</li><li>Solidity</li><li>Static analysis</li><li>Machine learning</li></ul>
+      <div class="room-links"><a class="ghost" href="https://github.com/sidak-sethi/Smart-contract-rating-system">See the code</a></div>
+      <p class="label more-hint">Scroll for how it works</p>
+    </div>
+    <figure class="screen"><div class="diagram"><svg viewBox="0 0 600 220" role="img" aria-labelledby="f4">
+      <title id="f4">Static analysis and on-chain patterns both feed an ML model, which outputs a vulnerability score from low to high.</title>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="fill"/></marker></defs>
+      <rect class="s" x="10" y="24" width="190" height="60"/><text x="105" y="50" text-anchor="middle" font-weight="700" font-size="14">STATIC ANALYSIS</text><text class="d" x="105" y="68" text-anchor="middle">of the Solidity code</text>
+      <rect class="s" x="10" y="124" width="190" height="60"/><text x="105" y="150" text-anchor="middle" font-weight="700" font-size="14">ON-CHAIN PATTERNS</text><text class="d" x="105" y="168" text-anchor="middle">from deployed behaviour</text>
+      <path class="s" d="M200 54 H232 V104 M200 154 H232 V104"/>
+      <line class="s" x1="232" y1="104" x2="258" y2="104" marker-end="url(#ar2)"/>
+      <circle class="s" cx="314" cy="104" r="50"/><circle class="s" cx="314" cy="104" r="44"/>
+      <text x="314" y="109" text-anchor="middle" font-weight="700" font-size="14">ML MODEL</text>
+      <line class="s" x1="364" y1="104" x2="398" y2="104" marker-end="url(#ar2)"/>
+      <text x="404" y="70" font-weight="700" font-size="13" letter-spacing="1">VULNERABILITY SCORE</text>
+      <rect class="s" x="404" y="86" width="180" height="34"/>
+      <rect class="hatch" x="404" y="86" width="122" height="34"/>
+      <line class="g" x1="526" y1="78" x2="526" y2="128" stroke-width="2"/>
+      <text class="d" x="404" y="142">low</text><text class="d" x="584" y="142" text-anchor="end">high</text>
+      <text class="d" x="404" y="190">Illustrative score</text>
+    </svg></div><figcaption>Two readings are harder to fool than one.</figcaption></figure>
   </div>
-  <figure class="screen"><div class="diagram"><svg viewBox="0 0 600 220" role="img" aria-labelledby="f4">
-    <title id="f4">Static analysis and on-chain patterns both feed an ML model, which outputs a vulnerability score from low to high.</title>
-    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="fill"/></marker></defs>
-    <rect class="s" x="10" y="24" width="190" height="60"/><text x="105" y="50" text-anchor="middle" font-weight="700" font-size="14">STATIC ANALYSIS</text><text class="d" x="105" y="68" text-anchor="middle">of the Solidity code</text>
-    <rect class="s" x="10" y="124" width="190" height="60"/><text x="105" y="150" text-anchor="middle" font-weight="700" font-size="14">ON-CHAIN PATTERNS</text><text class="d" x="105" y="168" text-anchor="middle">from deployed behaviour</text>
-    <path class="s" d="M200 54 H232 V104 M200 154 H232 V104"/>
-    <line class="s" x1="232" y1="104" x2="258" y2="104" marker-end="url(#ar2)"/>
-    <circle class="s" cx="314" cy="104" r="50"/><circle class="s" cx="314" cy="104" r="44"/>
-    <text x="314" y="109" text-anchor="middle" font-weight="700" font-size="14">ML MODEL</text>
-    <line class="s" x1="364" y1="104" x2="398" y2="104" marker-end="url(#ar2)"/>
-    <text x="404" y="70" font-weight="700" font-size="13" letter-spacing="1">VULNERABILITY SCORE</text>
-    <rect class="s" x="404" y="86" width="180" height="34"/>
-    <rect class="hatch" x="404" y="86" width="122" height="34"/>
-    <line class="g" x1="526" y1="78" x2="526" y2="128" stroke-width="2"/>
-    <text class="d" x="404" y="142">low</text><text class="d" x="584" y="142" text-anchor="end">high</text>
-    <text class="d" x="404" y="190">Illustrative score</text>
-  </svg></div><figcaption>Two readings are harder to fool than one.</figcaption></figure>
+  <section class="rs">
+    <div><span class="label accent">Reading the code</span><h3>Static analysis of the Solidity source.</h3></div>
+    <div>
+      <p>The first signal comes from the contract's code itself: static analysis looks through the Solidity for patterns associated with vulnerabilities, without running anything.</p>
+    </div>
+  </section>
+  <section class="rs">
+    <div><span class="label accent">Watching the chain</span><h3>Patterns in how contracts behave.</h3></div>
+    <div>
+      <p>The second signal comes from deployed behaviour: on-chain pattern detection looks at what contracts actually do once they are live.</p>
+    </div>
+  </section>
+  <section class="rs">
+    <div><span class="label accent">One score</span><h3>Two signals, one number.</h3></div>
+    <div>
+      <p>An ML model combines both signals into a single vulnerability score. Code that looks clean can still behave badly once deployed, and unusual behaviour can have an innocent explanation in the code, so scoring both together gives a fuller picture than either alone.</p>
+    </div>
+  </section>
 </template>
 
 <script>
@@ -589,7 +772,8 @@ body.lamp .closing::before { opacity: 1; }
   var tEl = document.querySelector("[data-time]"), dEl = document.querySelector("[data-date]");
   var tf = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
   var df = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
-  function clock() { var n = new Date(); tEl.textContent = tf.format(n); dEl.textContent = df.format(n); }
+  var t2 = document.querySelector("[data-time2]");
+  function clock() { var n = new Date(); tEl.textContent = tf.format(n); dEl.textContent = df.format(n); if (t2) t2.textContent = tf.format(n); }
   clock(); setInterval(clock, 15000);
 
 
@@ -600,16 +784,66 @@ body.lamp .closing::before { opacity: 1; }
   menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); mBtn.focus(); } });
 
-  /* ---------- Pull cord: the lamp ---------- */
-  var cord = document.querySelector("[data-cord]");
-  function pull() {
-    cord.classList.add("pulled", "used");
-    setTimeout(function () { cord.classList.remove("pulled"); }, 260);
-    var on = body.classList.toggle("lamp");
+  /* ---------- Pull cord: drag it down to switch the lamp ---------- */
+  var cord = document.querySelector("[data-cord]"), veil = document.querySelector("[data-veil]");
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  if (store.get("sidak-cord") === "used") cord.classList.add("used");
+  function syncCord() {
+    var on = body.classList.contains("lamp");
     cord.setAttribute("aria-pressed", on ? "true" : "false");
     cord.setAttribute("aria-label", "Lamp: " + (on ? "on. Pull to switch it off" : "off. Pull to switch it on"));
   }
-  cord.addEventListener("click", pull);
+  syncCord();
+  function toggleLamp() {
+    var on = body.classList.toggle("lamp");
+    if (on && !reduce) { body.classList.remove("flicker"); void body.offsetWidth; body.classList.add("flicker"); setTimeout(function () { body.classList.remove("flicker"); }, 750); }
+    store.set("sidak-lamp", on ? "on" : "off");
+    store.set("sidak-cord", "used"); cord.classList.add("used");
+    syncCord();
+  }
+  function setPull(p, t) { cord.style.setProperty("--pull", p + "px"); cord.style.setProperty("--tilt", t + "deg"); }
+  function swing() { if (reduce) return; cord.classList.remove("swing"); void cord.offsetWidth; cord.classList.add("swing"); }
+  var drag = null, suppress = false, THRESH = 46, SOFT = 64, MAX = 130;
+  cord.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, p: 0, moved: false };
+    try { cord.setPointerCapture(e.pointerId); } catch (err) {}
+    cord.classList.add("dragging"); cord.classList.remove("swing");
+  });
+  cord.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dy = Math.max(0, e.clientY - drag.y), dx = e.clientX - drag.x;
+    if (Math.abs(dy) + Math.abs(dx) > 4) drag.moved = true;
+    var p = dy < SOFT ? dy : SOFT + (dy - SOFT) * 0.35;
+    p = Math.min(p, MAX); drag.p = p;
+    var L = cord.offsetHeight + p, t = Math.max(-16, Math.min(16, Math.atan2(-dx * 0.6, L) * 180 / Math.PI));
+    setPull(p, t);
+    cord.classList.toggle("armed", p > THRESH);
+  });
+  function release() {
+    if (!drag) return;
+    var d = drag; drag = null;
+    cord.classList.remove("dragging", "armed");
+    setPull(0, 0);
+    if (d.moved) { suppress = true; if (d.p > THRESH) toggleLamp(); swing(); }
+  }
+  cord.addEventListener("pointerup", release);
+  cord.addEventListener("pointercancel", release);
+  cord.addEventListener("lostpointercapture", release);
+  cord.addEventListener("click", function () {
+    if (suppress) { suppress = false; return; }
+    if (reduce) { toggleLamp(); return; }
+    setPull(THRESH + 10, 0); cord.classList.add("armed");
+    setTimeout(function () { cord.classList.remove("armed"); setPull(0, 0); toggleLamp(); swing(); }, 170);
+  });
+  if (window.matchMedia("(hover: hover)").matches) {
+    cord.addEventListener("pointerenter", function () { if (!drag) swing(); });
+    var vt = 0;
+    document.addEventListener("pointermove", function (e) {
+      if (vt) return;
+      vt = requestAnimationFrame(function () { vt = 0; veil.style.setProperty("--mx", e.clientX + "px"); veil.style.setProperty("--my", e.clientY + "px"); });
+    }, { passive: true });
+  }
 
   /* ---------- Gothic arches, lit by a lamp that follows the cursor ---------- */
   function drawArches(svg) {
@@ -692,6 +926,68 @@ body.lamp .closing::before { opacity: 1; }
   pinned.addEventListener ? pinned.addEventListener("change", resetStory) : pinned.addListener(resetStory);
   resetStory(); onScroll();
 
+  /* ---------- Chapter lock: wheel and keys move one chapter at a time ---------- */
+  var lockMQ = window.matchMedia("(min-width: 901px) and (min-height: 620px) and (hover: hover) and (pointer: fine)");
+  var chapterEls = ["top", "story", "work", "honours", "contact"].map(function (id) { return document.getElementById(id); });
+  var stops = [], animating = false, lastWheel = 0, lastMag = 0, spent = false;
+  function computeStops() {
+    var vh = window.innerHeight, max = document.documentElement.scrollHeight - vh, out = [];
+    chapterEls.forEach(function (el) {
+      var top = el.getBoundingClientRect().top + window.scrollY, h = el.offsetHeight;
+      if (el === story && pinned.matches) { for (var k = 0; k < eras.length; k++) out.push(top + k * vh); return; }
+      out.push(top);
+      var extra = h - vh;
+      if (extra > 40) { var n = Math.ceil(extra / (vh * 0.85)); for (var m = 1; m <= n; m++) out.push(top + extra * m / n); }
+    });
+    stops = out.map(function (v) { return Math.round(Math.min(Math.max(v, 0), max)); })
+      .sort(function (a, b) { return a - b; })
+      .filter(function (v, k, a) { return k === 0 || v - a[k - 1] > 4; });
+  }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function glide(to) {
+    var from = window.scrollY, dist = to - from;
+    if (Math.abs(dist) < 2) return;
+    if (reduce) { window.scrollTo({ top: to, behavior: "instant" }); return; }
+    var dur = Math.min(1100, 650 + Math.abs(dist) / window.innerHeight * 180), t0 = performance.now();
+    animating = true;
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / dur);
+      window.scrollTo({ top: from + dist * ease(k), behavior: "instant" });
+      if (k < 1) requestAnimationFrame(step); else animating = false;
+    })(t0);
+  }
+  function goStep(dir) {
+    var y = window.scrollY, target = null;
+    if (dir > 0) { for (var k = 0; k < stops.length; k++) if (stops[k] > y + 6) { target = stops[k]; break; } }
+    else { for (var k2 = stops.length - 1; k2 >= 0; k2--) if (stops[k2] < y - 6) { target = stops[k2]; break; } }
+    if (target !== null) glide(target);
+  }
+  function lockOn() { return lockMQ.matches && !body.classList.contains("locked") && menu.hidden; }
+  window.addEventListener("wheel", function (e) {
+    if (!lockOn() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    var now = performance.now(), gap = now - lastWheel, mag = Math.abs(e.deltaY);
+    lastWheel = now;
+    if (mag < 2 || animating) { lastMag = mag; return; }
+    if (spent && gap < 180 && mag <= lastMag * 1.3) { lastMag = mag; return; }
+    lastMag = mag; spent = true;
+    goStep(e.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+  document.addEventListener("keydown", function (e) {
+    if (!lockOn() || e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (/input|textarea|select/.test(tag) || e.target.isContentEditable) return;
+    var down = ["PageDown", "ArrowDown"].indexOf(e.key) > -1 || (e.key === " " && !e.shiftKey && tag !== "button" && tag !== "a");
+    var up = ["PageUp", "ArrowUp"].indexOf(e.key) > -1 || (e.key === " " && e.shiftKey && tag !== "button" && tag !== "a");
+    if (e.key === "Home") { e.preventDefault(); glide(0); return; }
+    if (e.key === "End") { e.preventDefault(); glide(stops[stops.length - 1]); return; }
+    if (down || up) { e.preventDefault(); if (!animating) goStep(down ? 1 : -1); }
+  });
+  computeStops();
+  window.addEventListener("resize", function () { clearTimeout(window.__st); window.__st = setTimeout(computeStops, 150); });
+  window.addEventListener("load", computeStops);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(computeStops);
+
   /* ---------- Doors: walk through an arch into a project ---------- */
   var hall = document.querySelector("[data-hall]"), doors = document.querySelectorAll("[data-door]");
   var room = document.querySelector("[data-room]"), card = document.querySelector("[data-room-card]"), count = document.querySelector("[data-room-count]");
@@ -735,8 +1031,7 @@ body.lamp .closing::before { opacity: 1; }
     card.style.opacity = 0;
     setTimeout(function () { fill(n); card.style.opacity = 1; }, reduce ? 0 : 200);
   });
-  card.style.transition = "opacity .2s, transform .7s .2s cubic-bezier(.2,.7,.1,1)";
-  document.addEventListener("keydown", function (e) {
+    document.addEventListener("keydown", function (e) {
     if (room.hidden) return;
     if (e.key === "Escape") leave();
     if (e.key === "Tab") {
