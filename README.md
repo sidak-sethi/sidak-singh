@@ -1,17 +1,12 @@
-# Sidak Singh — personal site
+# Sidak Singh, portfolio
 
-A static site: one `index.html`, self-hosted fonts in `assets/fonts/`, the CV as `Sidak_Singh.pdf`, and `favicon.svg`. No build step and no dependencies.
+Static site: open index.html, or deploy the folder as-is.
 
-## Preview locally
+Railway: put these files in a repo and deploy it as a static site (for example with a Staticfile/nginx template), or replace the old site's files with these.
 
-Open `index.html` in a browser, or run `python3 -m http.server 8000` in this folder and visit http://localhost:8000.
-
-## Things to fill in
-
-- **Lightyear live link:** in `index.html`, find the Lightyear plate (id="lightyear") and add `<a class="more" href="YOUR_URL">Visit Lightyear</a>` next to "See the code".
-- **Repo links:** each project's "See the code" link points to github.com/sidak-sethi. Replace each one with the project's own repo URL.
-- **Updating the CV:** replace `Sidak_Singh.pdf` with the new file, keeping the same name.
-
-## Deploy
-
-Deploys to Railway as a static site with no build step.
+Files
+- index.html: the whole site (styles and scripts inline)
+- assets/img/sidak.webp: cut-out portrait
+- assets/img/lightyear.webp: screenshot of lightyear.up.railway.app
+- assets/fonts/: self-hosted fonts
+- Sidak_Singh.pdf: CV linked from the site
