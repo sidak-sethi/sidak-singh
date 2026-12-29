@@ -122,7 +122,6 @@ body.lamp .arches .base path { stroke: rgba(242,241,236,.14); }
 .hero h1 { margin: 1.4rem 0 0; font-family: var(--wide); font-weight: 700; font-stretch: 100%; font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: .98; letter-spacing: -.025em; }
 .hero h1 .am { display: block; color: #5F5E59; font-weight: 600; }
 .flip-wrap { position: relative; margin-top: clamp(.9rem, 2vh, 1.4rem); perspective: 900px; display: inline-block; }
-.flip-n { position: absolute; right: .55rem; bottom: .3rem; z-index: 3; font-family: var(--wide); font-size: .52rem; font-weight: 600; letter-spacing: .12em; color: #8E8D87; font-variant-numeric: tabular-nums; pointer-events: none; }
 .rings { display: flex; justify-content: space-around; padding: 0 .9rem; height: .9rem; margin-bottom: -.45rem; position: relative; z-index: 2; }
 .rings i { width: .55rem; height: 1.05rem; border: 2px solid #A8A79F; border-radius: .4rem; background: #000; }
 .flip { display: inline-block; position: relative; padding: .55rem clamp(1rem, 2vw, 1.5rem) .65rem; background: var(--white); color: #000; border-radius: .5rem; font-family: var(--wide); font-weight: 700; font-stretch: 96%; font-size: clamp(1.7rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; white-space: nowrap; transform-origin: 50% 0; box-shadow: 0 18px 40px -18px rgba(var(--glow), .55), inset 0 -3px 0 rgba(0,0,0,.08); transition: width .35s cubic-bezier(.2,.7,.1,1); }
@@ -222,7 +221,7 @@ body:not(.lamp) .tunnel::before { opacity: .55; }
 .doors-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 6vh, 4rem); }
 .doors-head h2 { margin: .9rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 2.9rem); line-height: 1.05; letter-spacing: -.02em; }
 .doors-head p { margin: 0; color: var(--dim); max-width: 34ch; }
-.hall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); max-width: calc(4 * 25.5svh + 6rem); margin: 0 auto; transform-origin: 50% 45%; transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .7s .2s; }
+.hall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.75rem, 4vw, 3.75rem); max-width: calc(4 * 24svh + 11.25rem); margin: 0 auto; transform-origin: 50% 45%; transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .7s .2s; }
 .hall.enter { opacity: 0; }
 .hall.enter .aura, .hall.enter .plaque { display: none; }
 .door { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
@@ -323,9 +322,8 @@ body:not(.lamp) .hero h1, body:not(.lamp) .closing h2 { text-shadow: 0 0 18px rg
 .flip { box-shadow: 0 0 34px -6px rgba(255,246,228,.35), 0 18px 40px -18px rgba(var(--glow), .6), inset 0 -3px 0 rgba(0,0,0,.08); }
 
 /* Brass nameplates on the doors, and a tag that follows the cursor */
-.door .plaque { position: absolute; z-index: 2; top: 23%; left: 24%; right: 24%; padding: .45em .3em; border-radius: 2px; background: linear-gradient(160deg, #F7DE9C, #D3A447 45%, #9C7426 70%, #E8C670); box-shadow: 0 2px 5px rgba(0,0,0,.45), inset 0 0 0 1px rgba(120,84,20,.6), inset 0 0 0 3px rgba(255,236,180,.25); font-family: var(--wide); font-weight: 700; font-stretch: 112%; font-size: clamp(.42rem, .62vw, .6rem); line-height: 1.25; letter-spacing: .16em; text-transform: uppercase; text-align: center; color: #4A3410; text-shadow: 0 1px 0 rgba(255,240,200,.55); }
-.enter-pill { position: fixed; z-index: 56; left: 0; top: 0; padding: .45rem .8rem; border-radius: 999px; background: var(--white); color: #000; font-family: var(--wide); font-weight: 600; font-size: .72rem; white-space: nowrap; pointer-events: none; opacity: 0; scale: .85; transition: opacity .2s, scale .2s; box-shadow: 0 0 26px -4px rgba(255,246,228,.6); }
-.enter-pill.on { opacity: 1; scale: 1; }
+.door .frame { container-type: inline-size; }
+.door .plaque { position: absolute; z-index: 2; top: 23%; left: 15%; right: 15%; padding: .55em .7em; border-radius: 2px; background: linear-gradient(160deg, #F7DE9C, #D3A447 45%, #9C7426 70%, #E8C670); box-shadow: 0 2px 5px rgba(0,0,0,.45), inset 0 0 0 1px rgba(120,84,20,.6), inset 0 0 0 3px rgba(255,236,180,.25); font-family: var(--wide); font-weight: 700; font-stretch: 112%; font-size: clamp(.4rem, 4.6cqi, .66rem); line-height: 1.3; letter-spacing: .09em; text-transform: uppercase; text-align: center; color: #4A3410; text-shadow: 0 1px 0 rgba(255,240,200,.55); }
 
 /* The closing panel, lifted, with a soft green glow at the top */
 .closing .panel { position: relative; padding: clamp(1.75rem, 4.5vh, 3rem) clamp(1.5rem, 4vw, 3.25rem); border: 1px solid var(--rule); border-radius: 1.75rem; background: linear-gradient(180deg, rgba(169,195,161,.09), rgba(14,14,13,.78) 42%); box-shadow: inset 0 1px 0 rgba(169,195,161,.2), 0 50px 120px -70px rgba(169,195,161,.45); overflow: hidden; }
@@ -333,41 +331,61 @@ body:not(.lamp) .hero h1, body:not(.lamp) .closing h2 { text-shadow: 0 0 18px rg
 .closing .panel > * { position: relative; }
 @media (max-height: 820px) and (min-width: 901px) { .closing .signature { display: none; } }
 
-/* Short laptop screens: the hero still fits in one screen */
-@media (max-height: 820px) and (min-width: 901px) {
-  .hero h1 { margin-top: 1rem; font-size: clamp(2.4rem, 8.4vh, 4.8rem); }
-  .flip { font-size: clamp(1.5rem, 4.8vh, 2.7rem); }
-  .hero-copy { padding: 1rem 0; }
-  .hero-lede { margin-top: 1rem; font-size: 1.02rem; }
-  .hero-actions { margin-top: 1.2rem; }
-  .feats { margin-top: 1.4rem; }
-  .portrait { width: min(100%, 25rem); }
-  .closing .panel { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-  .closing-grid { margin-top: 1.5rem; }
-  .footbar { margin-top: 1.5rem; }
-}
 
 /* ---------------- Chapters: one screen each on desktop ---------------- */
 @media (min-width: 901px) and (min-height: 620px) {
-  .chapter { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav) + 1.5rem); padding-bottom: 2rem; }
+  .chapter.chapter { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav) + 1.5rem); padding-bottom: 2rem; }
   .chapter > .wrap { width: 100%; }
   .doors-sec .doors-head { margin-bottom: clamp(1.75rem, 4.5vh, 3rem); }
 }
 
 /* ---------------- Honours ---------------- */
-.honours-sec { border-top: 1px solid var(--rule); padding: clamp(5rem, 11vh, 7rem) 0; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 6rem); }
-.split h2 { margin: .9rem 0 1.5rem; font-family: var(--wide); font-weight: 700; font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.05; letter-spacing: -.02em; }
-.honours { list-style: none; margin: 0; padding: 0; }
-.honours li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .95rem 0; border-top: 1px solid var(--rule); }
-.honours li:last-child { border-bottom: 1px solid var(--rule); }
-.honours b { font-family: var(--wide); font-weight: 600; font-size: 1rem; }
-.honours span { color: var(--dim); font-size: .98rem; text-align: right; }
-.kit { margin: 0; }
-.kit div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .95rem 0; border-top: 1px solid var(--rule); }
-.kit div:last-child { border-bottom: 1px solid var(--rule); }
-.kit dt { font-family: var(--wide); font-weight: 600; font-size: .9rem; }
-.kit dd { margin: 0; color: var(--soft); font-size: 1rem; }
+.honours-sec, .kit-sec { position: relative; border-top: 1px solid var(--rule); padding: clamp(5rem, 11vh, 7rem) 0; overflow: hidden; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(1.75rem, 4.5vh, 3rem); }
+.sec-head h2 { margin: .9rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 2.9rem); line-height: 1.05; letter-spacing: -.02em; text-shadow: 0 0 22px rgba(255,246,228,.26), 0 0 64px rgba(var(--glow), .16); }
+.sec-head p { margin: 0; max-width: 34ch; color: var(--dim); }
+
+/* Honours: two firsts in lit niches, the rest on a shelf below */
+.honours-sec::before { content: ""; position: absolute; left: 50%; top: 35%; width: 70vw; height: 60vh; translate: -50% -50%; background: radial-gradient(closest-side, rgba(217,166,72,.12), transparent); pointer-events: none; }
+.firsts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+.niche { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); min-height: clamp(10.5rem, 27vh, 15rem); padding: clamp(1.25rem, 3vh, 2rem) clamp(1.25rem, 3vw, 2.5rem); border: 1px solid rgba(217,166,72,.28); border-radius: 1.25rem; background: radial-gradient(70% 90% at 15% 50%, rgba(217,166,72,.16), rgba(14,14,13,.6) 70%); box-shadow: inset 0 1px 0 rgba(255,236,180,.12), 0 30px 80px -50px rgba(217,166,72,.6); overflow: hidden; transition: transform .4s cubic-bezier(.2,.7,.1,1), box-shadow .4s, border-color .4s; }
+.niche:hover { transform: translateY(-4px); border-color: rgba(217,166,72,.55); box-shadow: inset 0 1px 0 rgba(255,236,180,.2), 0 40px 90px -40px rgba(217,166,72,.75); }
+.niche .arch { position: relative; display: grid; place-items: center; width: clamp(6.5rem, 15vh, 9rem); aspect-ratio: 4 / 5; border-radius: 50% 50% .6rem .6rem / 40% 40% .6rem .6rem; border: 1px solid rgba(217,166,72,.45); background: radial-gradient(80% 70% at 50% 35%, rgba(255,226,160,.28), rgba(217,166,72,.05) 70%); }
+.niche .arch::before { content: ""; position: absolute; inset: .4rem; border-radius: inherit; border: 1px solid rgba(217,166,72,.2); }
+.niche .rank { font-family: var(--wide); font-weight: 800; font-size: clamp(2.6rem, 6vh, 3.6rem); line-height: 1; letter-spacing: -.04em; background: linear-gradient(170deg, #FFF1C8, #E7BE62 45%, #A57A2A); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(231,190,98,.55)); }
+.niche .rank sup { font-size: .42em; vertical-align: .95em; margin-left: .04em; }
+.niche h3 { margin: .45rem 0 .35rem; font-family: var(--wide); font-weight: 700; font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.1; letter-spacing: -.015em; }
+.niche p { margin: 0; color: var(--soft); font-size: 1rem; line-height: 1.5; }
+.niche .label { color: #D9B36A; }
+.shelf { list-style: none; margin: clamp(1rem, 2.5vh, 1.75rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.25rem); }
+.shelf li { padding: clamp(1rem, 2.4vh, 1.4rem) 1.2rem; border: 1px solid var(--rule); border-radius: 1rem; background: rgba(255,255,255,.02); transition: border-color .3s, background-color .3s; }
+.shelf li:hover { border-color: #4A4A46; background: rgba(255,255,255,.04); }
+.shelf b { display: block; font-family: var(--wide); font-weight: 800; font-size: clamp(1.4rem, 3.2vh, 1.9rem); letter-spacing: -.03em; line-height: 1; color: var(--white); text-shadow: 0 0 18px rgba(255,246,228,.22); }
+.shelf strong { display: block; margin-top: .7rem; font-family: var(--wide); font-weight: 600; font-size: .95rem; }
+.shelf span { display: block; margin-top: .2rem; color: var(--dim); font-size: .95rem; line-height: 1.4; }
+
+/* Toolkit: hover a tool to see where it was used, or a piece of work to see its tools */
+.kit-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.groups { margin: 0; }
+.groups > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: clamp(.7rem, 1.7vh, 1rem) 0; border-top: 1px solid var(--rule); }
+.groups > div:last-child { border-bottom: 1px solid var(--rule); }
+.groups dt { font-family: var(--wide); font-weight: 600; font-stretch: 112%; font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); padding-top: .45rem; }
+.groups dd { margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.tool { padding: .38rem .8rem; border: 1px solid #3A3A37; border-radius: 999px; background: rgba(255,255,255,.02); font-family: var(--wide); font-size: .82rem; color: var(--soft); cursor: default; transition: color .25s, border-color .25s, background-color .25s, box-shadow .25s, opacity .25s; }
+.tool[data-in] { cursor: pointer; }
+.tool[data-in]::after { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 0 .15em .45rem; border-radius: 50%; background: var(--sage); vertical-align: middle; opacity: .8; }
+.kit-sec.active .tool { opacity: .35; }
+.kit-sec.active .tool.hit { opacity: 1; color: var(--white); border-color: var(--hc, var(--white)); background: color-mix(in srgb, var(--hc, #fff) 16%, transparent); box-shadow: 0 0 22px -4px var(--hc, rgba(255,255,255,.5)); }
+.used h3 { margin: 0 0 .9rem; font-family: var(--wide); font-weight: 600; font-stretch: 112%; font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.works { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.work { --c: #8E8D87; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; width: 100%; padding: .75rem 1rem; border: 1px solid var(--rule); border-radius: .9rem; background: rgba(255,255,255,.02); color: inherit; text-align: left; cursor: pointer; transition: border-color .3s, background-color .3s, box-shadow .3s, opacity .3s; }
+.work i { width: .7rem; height: .9rem; border-radius: 50% 50% 2px 2px / 60% 60% 2px 2px; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.work b { font-family: var(--wide); font-weight: 600; font-size: .95rem; }
+.work span { font-family: var(--wide); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.work:hover, .work:focus-visible { border-color: color-mix(in srgb, var(--c) 70%, var(--white)); }
+.kit-sec.active .work { opacity: .4; }
+.kit-sec.active .work.hit { opacity: 1; border-color: color-mix(in srgb, var(--c) 75%, var(--white)); background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: 0 0 34px -8px var(--c); }
+.used .note { margin: .9rem 0 0; min-height: 1.5em; color: var(--dim); font-size: .95rem; }
 
 /* ---------------- Closing ---------------- */
 .closing { position: relative; overflow: hidden; border-top: 1px solid var(--rule); padding: clamp(5rem, 12vh, 8rem) 0 1.5rem; }
@@ -393,6 +411,8 @@ body.lamp .closing::before { opacity: 1; }
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1080px) { .links { display: none; } .menu-btn { display: inline-block; } .clock { margin-right: 2.5rem; } }
 @media (max-width: 900px) {
+  .firsts, .kit-grid { grid-template-columns: minmax(0, 1fr); }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-grid, .story-grid, .room-hero, .rs, .split, .closing-grid { grid-template-columns: minmax(0, 1fr); }
   .room-hero { min-height: 0; }
   .hero-grid { align-items: start; }
@@ -401,7 +421,7 @@ body.lamp .closing::before { opacity: 1; }
   .hero-copy { padding-top: 1rem; }
   .tag { bottom: 8%; font-size: .66rem; }
   .tag { left: 0; }
-  .hall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; }
+  .hall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 1.75rem; }
   .scroll-cue { display: none; }
   .room-nav .label { display: none; }
   .room-home .up { display: none; }
@@ -414,9 +434,11 @@ body.lamp .closing::before { opacity: 1; }
   .hero-actions > * { flex: 1 1 auto; justify-content: center; }
   .feats { flex-direction: column; gap: .55rem; }
   .feats li + li::before { display: none; }
-  .kit div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
-  .honours li { flex-direction: column; gap: .15rem; }
-  .honours span { text-align: left; }
+  .groups > div { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .groups dt { padding-top: 0; }
+  .niche { grid-template-columns: minmax(0, 1fr); }
+  .niche .arch { width: 5.5rem; }
+  .shelf { grid-template-columns: minmax(0, 1fr); }
   .reach div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   .door .plate { flex-direction: column; gap: .2rem; }
   .cards { grid-template-columns: minmax(0, 1fr); }
@@ -432,6 +454,28 @@ body.lamp .closing::before { opacity: 1; }
   .hall, .door .leaf, .era, .era.on, .year span, .room, .room-body, .cord, .cord .line, .cord .knob, .door .aura { transition: none !important; }
   .cord.swing { animation: none; }
   body.flicker .veil { animation: none; }
+}
+/* Short laptop screens: the hero still fits in one screen */
+@media (max-height: 820px) and (min-width: 901px) {
+  .hero h1 { margin-top: 1rem; font-size: clamp(2.4rem, 8.4vh, 4.8rem); }
+  .flip { font-size: clamp(1.5rem, 4.8vh, 2.7rem); }
+  .hero-copy { padding: 1rem 0; }
+  .hero-lede { margin-top: 1rem; font-size: 1.02rem; }
+  .hero-actions { margin-top: 1.2rem; }
+  .feats { margin-top: 1.4rem; }
+  .portrait { width: min(100%, 25rem); }
+  .closing .panel { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .sec-head { margin-bottom: 1.25rem; }
+  .groups > div { padding: .38rem 0; }
+  .chapter.chapter { padding-top: calc(var(--nav) + .5rem); padding-bottom: 1rem; }
+  .sec-head h2 { margin-top: .5rem; }
+  .tool { padding: .26rem .66rem; font-size: .76rem; }
+  .groups dd { gap: .35rem; }
+  .works { gap: .4rem; }
+  .work { padding: .5rem .9rem; }
+  .used h3 { margin-bottom: .6rem; }
+  .closing-grid { margin-top: 1.5rem; }
+  .footbar { margin-top: 1.5rem; }
 }
 </style>
 <script>document.documentElement.classList.add("js");</script>
@@ -475,7 +519,6 @@ body.lamp .closing::before { opacity: 1; }
       <div class="flip-wrap" aria-live="off">
         <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <span class="flip" data-flip>Backend Engineer</span>
-        <span class="flip-n" aria-hidden="true" data-flip-n>01 / 04</span>
       </div>
       <p class="hero-lede">Third-year computer science student at VIT Chennai. I build backend systems that check their work before anything ships, and I co-founded Lightyear, a live trading terminal on Solana.</p>
       <div class="hero-actions">
@@ -553,29 +596,58 @@ body.lamp .closing::before { opacity: 1; }
     </div>
   </section>
 
-  <section class="honours-sec chapter" id="honours" aria-label="Honours and toolkit">
-    <div class="wrap split">
-      <div>
-        <span class="label">Recognition</span>
-        <h2>Honours</h2>
-        <ul class="honours">
-          <li><b>1st place, Dveshouse'26</b><span>National Google hackathon</span></li>
-          <li><b>1st place, blockchain track</b><span>National Microsoft hackathon, Microsoft Innovators Club VIT</span></li>
-          <li><b>3rd place, Binary Brilliance</b><span>Google Developer Groups</span></li>
-          <li><b>Toycathon finalist</b><span></span></li>
-          <li><b>IBM Advanced Generative AI</b><span>Certification, July 2026</span></li>
-        </ul>
+  <section class="honours-sec chapter" id="honours" aria-labelledby="hon-head">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Recognition</span><h2 id="hon-head">Honours</h2></div>
+        <p>Two national hackathon wins, and a few more things I'm proud of.</p>
       </div>
-      <div>
-        <span class="label">What I work with</span>
-        <h2>Toolkit</h2>
-        <dl class="kit">
-          <div><dt>Languages</dt><dd>Python, Go, Java, C, TypeScript, JavaScript, SQL</dd></div>
-          <div><dt>Backend and web</dt><dd>FastAPI, REST APIs, Node.js, PostgreSQL, MySQL, React, Next.js</dd></div>
-          <div><dt>Infrastructure</dt><dd>Docker, Docker Compose, Linux, Git, Railway</dd></div>
-          <div><dt>AI and ML</dt><dd>TensorFlow, YOLOv8, OpenCV, NumPy, pandas, LLM workflows</dd></div>
-          <div><dt>Chain and hardware</dt><dd>Solana, Solidity, Web3.js, Ethers.js, STM32, ESP32, Arduino</dd></div>
+      <div class="firsts">
+        <article class="niche">
+          <span class="arch" aria-hidden="true"><span class="rank">1<sup>st</sup></span></span>
+          <div><span class="label">National Google hackathon</span><h3>Dveshouse'26</h3><p>First place.</p></div>
+        </article>
+        <article class="niche">
+          <span class="arch" aria-hidden="true"><span class="rank">1<sup>st</sup></span></span>
+          <div><span class="label">National Microsoft hackathon</span><h3>Blockchain track</h3><p>First place, run by the Microsoft Innovators Club at VIT.</p></div>
+        </article>
+      </div>
+      <ul class="shelf">
+        <li><b>3rd</b><strong>Binary Brilliance</strong><span>Google Developer Groups</span></li>
+        <li><b>Finalist</b><strong>Toycathon</strong><span>Reached the final</span></li>
+        <li><b>1 of 7</b><strong>Programme Representative</strong><span>Chosen from about 2,000 students</span></li>
+        <li><b>Certified</b><strong>IBM Advanced Generative AI</strong><span>July 2026</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="kit-sec chapter" id="toolkit" aria-labelledby="kit-head" data-kit>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">What I work with</span><h2 id="kit-head">Toolkit</h2></div>
+        <p>Point at a tool to see where I've used it, or at a piece of work to see what it's built with.</p>
+      </div>
+      <div class="kit-grid">
+        <dl class="groups">
+          <div><dt>Languages</dt><dd><button class="tool" type="button" data-in="novamind bluestock loco contracts">Python</button><button class="tool" type="button" data-in="lightyear">Go</button><button class="tool" type="button" data-in="bluestock">SQL</button><button class="tool" type="button">TypeScript</button><button class="tool" type="button">JavaScript</button><button class="tool" type="button">Java</button><button class="tool" type="button">C</button></dd></div>
+          <div><dt>Backend and web</dt><dd><button class="tool" type="button" data-in="novamind">FastAPI</button><button class="tool" type="button" data-in="novamind">REST APIs</button><button class="tool" type="button" data-in="lightyear">PostgreSQL</button><button class="tool" type="button" data-in="novamind">MySQL</button><button class="tool" type="button" data-in="sentinel">Node.js</button><button class="tool" type="button" data-in="lightyear">Next.js</button><button class="tool" type="button" data-in="lightyear">React</button></dd></div>
+          <div><dt>Infrastructure</dt><dd><button class="tool" type="button" data-in="lightyear">Docker</button><button class="tool" type="button" data-in="lightyear">Docker Compose</button><button class="tool" type="button" data-in="lightyear">Railway</button><button class="tool" type="button">Linux</button><button class="tool" type="button">Git</button></dd></div>
+          <div><dt>AI and ML</dt><dd><button class="tool" type="button" data-in="novamind">LLM workflows</button><button class="tool" type="button" data-in="novamind">Prompt engineering</button><button class="tool" type="button" data-in="iit">Deep learning</button><button class="tool" type="button" data-in="iit">Reinforcement learning</button><button class="tool" type="button" data-in="loco">YOLOv8</button><button class="tool" type="button" data-in="loco">OpenCV</button><button class="tool" type="button" data-in="loco">MediaPipe</button><button class="tool" type="button" data-in="sentinel">TinyML</button><button class="tool" type="button">TensorFlow</button><button class="tool" type="button">NumPy</button><button class="tool" type="button">pandas</button></dd></div>
+          <div><dt>Chain and hardware</dt><dd><button class="tool" type="button" data-in="lightyear">Solana</button><button class="tool" type="button" data-in="contracts">Solidity</button><button class="tool" type="button">Web3.js</button><button class="tool" type="button">Ethers.js</button><button class="tool" type="button">STM32</button><button class="tool" type="button">ESP32</button><button class="tool" type="button">Arduino</button></dd></div>
         </dl>
+        <div class="used">
+          <h3>Where it shows up</h3>
+          <ul class="works">
+            <li><button class="work" type="button" data-work="lightyear" data-open="0" style="--c:#4D74B8"><i></i><b>Lightyear</b><span>Project</span></button></li>
+            <li><button class="work" type="button" data-work="sentinel" data-open="1" style="--c:#8A6A98"><i></i><b>SentinelVault</b><span>Project</span></button></li>
+            <li><button class="work" type="button" data-work="loco" data-open="2" style="--c:#7FA779"><i></i><b>Loco Pilot</b><span>Project</span></button></li>
+            <li><button class="work" type="button" data-work="contracts" data-open="3" style="--c:#C8693A"><i></i><b>Contract Rating</b><span>Project</span></button></li>
+            <li><button class="work" type="button" data-work="novamind" style="--c:#D9A648"><i></i><b>Novamind Tech</b><span>Internship</span></button></li>
+            <li><button class="work" type="button" data-work="bluestock" style="--c:#A9C3A1"><i></i><b>Bluestock Fintech</b><span>Internship</span></button></li>
+            <li><button class="work" type="button" data-work="iit" style="--c:#C9C2B0"><i></i><b>IIT Mandi</b><span>Research</span></button></li>
+          </ul>
+          <p class="note" aria-live="polite" data-kit-note>Tools with a dot are tied to work on this page.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -611,8 +683,6 @@ body.lamp .closing::before { opacity: 1; }
     <nav aria-label="Footer"><a href="#story">My experience</a><a href="#work">Projects</a><a href="#honours">Honours</a><a href="#top">Back to top</a></nav>
   </div>
 </footer>
-
-<div class="enter-pill" aria-hidden="true" data-enter-pill>Click to enter</div>
 
 <div class="room" role="dialog" aria-modal="true" aria-labelledby="room-title" data-room hidden>
   <div class="room-top">
@@ -964,12 +1034,12 @@ body.lamp .closing::before { opacity: 1; }
 
   /* ---------- Flip card: the role ---------- */
   var roles = ["Backend Engineer", "Full-Stack Developer", "AI Researcher", "Founder"];
-  var flip = document.querySelector("[data-flip]"), flipN = document.querySelector("[data-flip-n]"), ri = 0;
+  var flip = document.querySelector("[data-flip]"), ri = 0;
   if (!reduce) setInterval(function () {
     if (document.hidden) return;
     flip.classList.remove("in"); flip.classList.add("out");
     setTimeout(function () {
-      ri = (ri + 1) % roles.length; flip.textContent = roles[ri]; flipN.textContent = "0" + (ri + 1) + " / 0" + roles.length;
+      ri = (ri + 1) % roles.length; flip.textContent = roles[ri];
       flip.classList.remove("out"); void flip.offsetWidth; flip.classList.add("in");
     }, 280);
   }, 2600);
@@ -1027,16 +1097,41 @@ body.lamp .closing::before { opacity: 1; }
     document.addEventListener("visibilitychange", start);
   })();
 
-  /* ---------- "Click to enter" tag that follows the cursor over a door ---------- */
+
+
+  /* ---------- Toolkit: tools and the work they were used in light each other up ---------- */
   (function () {
-    var pill = document.querySelector("[data-enter-pill]");
-    if (!pill || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    document.querySelectorAll("[data-door]").forEach(function (d) {
-      d.addEventListener("pointerenter", function () { pill.classList.add("on"); });
-      d.addEventListener("pointerleave", function () { pill.classList.remove("on"); });
-      d.addEventListener("pointermove", function (e) { pill.style.transform = "translate(" + (e.clientX + 16) + "px," + (e.clientY + 18) + "px)"; });
-      d.addEventListener("click", function () { pill.classList.remove("on"); });
+    var sec = document.querySelector("[data-kit]"); if (!sec) return;
+    var tools = sec.querySelectorAll(".tool"), works = sec.querySelectorAll(".work"), note = sec.querySelector("[data-kit-note]");
+    var names = {}; works.forEach(function (w) { names[w.dataset.work] = w.querySelector("b").textContent; });
+    var base = note.textContent, pinned = null;
+    function list(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+    function clear() { sec.classList.remove("active"); tools.forEach(function (t) { t.classList.remove("hit"); t.style.removeProperty("--hc"); }); works.forEach(function (w) { w.classList.remove("hit"); }); note.textContent = base; }
+    function fromTool(t) {
+      clear(); sec.classList.add("active"); t.classList.add("hit");
+      var ids = (t.dataset.in || "").split(" ").filter(Boolean), first = null;
+      works.forEach(function (w) { if (ids.indexOf(w.dataset.work) > -1) { w.classList.add("hit"); if (!first) first = w; } });
+      if (first) t.style.setProperty("--hc", getComputedStyle(first).getPropertyValue("--c"));
+      note.textContent = ids.length ? t.textContent + ": used in " + list(ids.map(function (k) { return names[k]; })) + "." : t.textContent + ": part of my toolkit, not tied to one piece of work here.";
+    }
+    function fromWork(w) {
+      clear(); sec.classList.add("active"); w.classList.add("hit");
+      var c = getComputedStyle(w).getPropertyValue("--c"), n = 0;
+      tools.forEach(function (t) { if ((" " + (t.dataset.in || "") + " ").indexOf(" " + w.dataset.work + " ") > -1) { t.classList.add("hit"); t.style.setProperty("--hc", c); n++; } });
+      note.textContent = names[w.dataset.work] + ": " + n + " tool" + (n === 1 ? "" : "s") + " on this list." + (w.dataset.open ? " Click to open the project." : "");
+    }
+    tools.forEach(function (t) {
+      t.addEventListener("pointerenter", function () { if (!pinned) fromTool(t); });
+      t.addEventListener("focus", function () { fromTool(t); });
+      t.addEventListener("click", function () { if (pinned === t) { pinned = null; clear(); } else { pinned = t; fromTool(t); } });
     });
+    works.forEach(function (w) {
+      w.addEventListener("pointerenter", function () { if (!pinned) fromWork(w); });
+      w.addEventListener("focus", function () { fromWork(w); });
+      w.addEventListener("click", function () { if (w.dataset.open) openProject(+w.dataset.open); else { pinned = pinned === w ? null : w; fromWork(w); } });
+    });
+    sec.querySelector(".kit-grid").addEventListener("pointerleave", function () { if (!pinned) clear(); });
+    sec.addEventListener("focusout", function (e) { if (!sec.contains(e.relatedTarget) && !pinned) clear(); });
   })();
 
   /* ---------- Nav highlight ---------- */
@@ -1063,7 +1158,7 @@ body.lamp .closing::before { opacity: 1; }
 
   /* ---------- Chapter lock: wheel and keys move one chapter at a time ---------- */
   var lockMQ = window.matchMedia("(min-width: 901px) and (min-height: 620px) and (hover: hover) and (pointer: fine)");
-  var chapterEls = ["top", "story", "work", "honours", "contact"].map(function (id) { return document.getElementById(id); });
+  var chapterEls = ["top", "story", "work", "honours", "toolkit", "contact"].map(function (id) { return document.getElementById(id); });
   var stops = [], animating = false, lastWheel = 0, lastMag = 0, spent = false;
   function computeStops() {
     var vh = window.innerHeight, max = document.documentElement.scrollHeight - vh, out = [];
@@ -1165,6 +1260,12 @@ body.lamp .closing::before { opacity: 1; }
       busy = false;
     }, t1 + t2);
   }
+  window.openProject = function (i) {
+    if (busy) return; opener = document.activeElement;
+    doors.forEach(function (d) { d.classList.remove("open"); }); doors[i].classList.add("open");
+    fill(i); room.hidden = false; void room.offsetWidth; toTop(false); room.classList.add("open"); body.classList.add("locked");
+    roomHome.focus({ preventScroll: true }); requestAnimationFrame(function () { toTop(false); });
+  };
   function leave() {
     if (busy) return; busy = true;
     room.classList.remove("open"); body.classList.remove("locked");
