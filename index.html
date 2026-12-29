@@ -121,7 +121,8 @@ body.lamp .arches .base path { stroke: rgba(242,241,236,.14); }
 .hero-copy { align-self: center; padding: clamp(2rem, 6vh, 4rem) 0; }
 .hero h1 { margin: 1.4rem 0 0; font-family: var(--wide); font-weight: 700; font-stretch: 100%; font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: .98; letter-spacing: -.025em; }
 .hero h1 .am { display: block; color: #5F5E59; font-weight: 600; }
-.flip-wrap { margin-top: clamp(.9rem, 2vh, 1.4rem); perspective: 900px; display: inline-block; }
+.flip-wrap { position: relative; margin-top: clamp(.9rem, 2vh, 1.4rem); perspective: 900px; display: inline-block; }
+.flip-n { position: absolute; right: .55rem; bottom: .3rem; z-index: 3; font-family: var(--wide); font-size: .52rem; font-weight: 600; letter-spacing: .12em; color: #8E8D87; font-variant-numeric: tabular-nums; pointer-events: none; }
 .rings { display: flex; justify-content: space-around; padding: 0 .9rem; height: .9rem; margin-bottom: -.45rem; position: relative; z-index: 2; }
 .rings i { width: .55rem; height: 1.05rem; border: 2px solid #A8A79F; border-radius: .4rem; background: #000; }
 .flip { display: inline-block; position: relative; padding: .55rem clamp(1rem, 2vw, 1.5rem) .65rem; background: var(--white); color: #000; border-radius: .5rem; font-family: var(--wide); font-weight: 700; font-stretch: 96%; font-size: clamp(1.7rem, 3.8vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; white-space: nowrap; transform-origin: 50% 0; box-shadow: 0 18px 40px -18px rgba(var(--glow), .55), inset 0 -3px 0 rgba(0,0,0,.08); transition: width .35s cubic-bezier(.2,.7,.1,1); }
@@ -163,10 +164,26 @@ body.lamp .portrait img { filter: brightness(1.02) contrast(1.05) drop-shadow(0 
 .story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .story h2 { margin: .9rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 2.9rem); line-height: 1.05; letter-spacing: -.02em; }
 .year { position: relative; height: 1em; clip-path: inset(0 -50vw); margin-top: clamp(.6rem, 2vh, 1.2rem); font-family: var(--wide); font-weight: 800; font-stretch: 100%; font-size: clamp(5rem, 9.5vw, 9.5rem); line-height: 1; letter-spacing: -.045em; }
-.year span { position: absolute; left: 0; top: 0; transition: transform .7s cubic-bezier(.2,.8,.1,1), opacity .7s; }
-.year span.past { transform: translateY(-100%); opacity: 0; }
-.year span.next { transform: translateY(100%); opacity: 0; }
-.range { margin-top: .4rem; font-family: var(--wide); font-weight: 600; font-stretch: 112%; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+.year { display: flex; clip-path: none; font-variant-numeric: tabular-nums; }
+.year .dg { display: block; height: 1em; clip-path: inset(0 -1em); }
+.year .strip { display: block; transition: transform .95s cubic-bezier(.2,.85,.15,1); }
+.year .strip i { display: block; height: 1em; font-style: normal; }
+.tunnel { position: absolute; z-index: -1; left: 50%; top: 50%; width: 760px; height: 760px; translate: -50% -50%; pointer-events: none; }
+.tunnel::before { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--glow), .26), rgba(var(--glow), .07) 55%, transparent); transition: opacity 1s; }
+body:not(.lamp) .tunnel::before { opacity: .55; }
+.tunnel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tunnel .rings { position: absolute; inset: 8%; width: 84%; height: 84%; overflow: visible; }
+.rings circle { fill: none; stroke: rgba(233,184,114,.42); transform-origin: 0 0; }
+.rings .r1 { stroke-width: 2.4; stroke-dasharray: .7 4.5; animation: spin 80s linear infinite; }
+.rings .r2 { stroke-width: 1; stroke-dasharray: 2 6; stroke: rgba(233,184,114,.3); animation: spin 120s linear infinite reverse; }
+.rings .r3 { stroke-width: .6; stroke: rgba(242,241,236,.07); }
+.rings .r4 { stroke-width: 3.5; stroke-dasharray: .5 13.5; stroke: rgba(242,241,236,.28); animation: spin 60s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.story-grid > div:first-child { position: relative; isolation: isolate; }
+.clk { display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; color: var(--soft); }
+.clk svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.clk .hand { transform-origin: 8px 8px; transition: transform .9s cubic-bezier(.2,.85,.15,1); }
+.range { margin-top: .5rem; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 600; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .counter { display: flex; align-items: center; gap: .9rem; margin-top: 1.4rem; font-family: var(--wide); font-size: .85rem; color: var(--dim); font-variant-numeric: tabular-nums; }
 .counter b { color: var(--white); font-weight: 600; }
 .counter .bar { width: 9rem; height: 2px; background: var(--rule); position: relative; overflow: hidden; }
@@ -175,7 +192,7 @@ body.lamp .portrait img { filter: brightness(1.02) contrast(1.05) drop-shadow(0 
 .era { list-style: none; margin: 0; padding: 0; }
 .era > li { position: relative; padding: 0 0 clamp(1.5rem, 3.5vh, 2.25rem); }
 .era > li::before { content: ""; position: absolute; left: calc(-1 * clamp(1.5rem, 3vw, 2.5rem) - 5px); top: .45rem; width: 9px; height: 9px; border-radius: 50%; background: var(--black); border: 1px solid var(--dim); }
-.era > li:first-child::before { background: var(--sage); border-color: var(--sage); box-shadow: 0 0 0 4px rgba(169,195,161,.18); }
+.era > li:first-child::before { background: #7BD88F; border-color: #7BD88F; box-shadow: 0 0 0 4px rgba(123,216,143,.16), 0 0 16px 3px rgba(123,216,143,.55); }
 .era time { font-family: var(--wide); font-weight: 600; font-stretch: 112%; font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
 .era h3 { margin: .3rem 0 .1rem; font-family: var(--wide); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -.01em; }
 .era .role { display: block; font-style: italic; color: var(--dim); font-size: 1.02rem; margin-bottom: .5rem; }
@@ -195,7 +212,7 @@ body.lamp .portrait img { filter: brightness(1.02) contrast(1.05) drop-shadow(0 
   .era.on ~ .era:not(.on) { transform: translateY(24px); }
 }
 @media (max-width: 900px), (max-height: 619px) {
-  .year, .counter, .range { display: none; }
+  .year, .counter, .range, .tunnel { display: none; }
   .era { margin-bottom: 1.5rem; }
   .era::before { content: attr(data-year); display: block; font-family: var(--wide); font-weight: 800; font-size: 3.2rem; line-height: 1; letter-spacing: -.04em; margin: 0 0 1rem calc(-1 * clamp(1.5rem, 3vw, 2.5rem)); padding-left: clamp(1.5rem, 3vw, 2.5rem); background: var(--black); position: relative; }
 }
@@ -207,6 +224,7 @@ body.lamp .portrait img { filter: brightness(1.02) contrast(1.05) drop-shadow(0 
 .doors-head p { margin: 0; color: var(--dim); max-width: 34ch; }
 .hall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); max-width: calc(4 * 25.5svh + 6rem); margin: 0 auto; transform-origin: 50% 45%; transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .7s .2s; }
 .hall.enter { opacity: 0; }
+.hall.enter .aura, .hall.enter .plaque { display: none; }
 .door { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
 .door .frame, .door .light, .door .leaf, .door .handle, .door .aura { display: block; }
 .door .aura { position: absolute; inset: -12% -22% -4%; z-index: -1; border-radius: 50% 50% 30% 30% / 40% 40% 20% 20%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 80%, white 10%), transparent); filter: blur(28px); opacity: .32; transition: opacity .6s, transform .6s; pointer-events: none; }
@@ -237,10 +255,22 @@ body:not(.lamp) .door:hover .aura { opacity: 1; }
 .room { position: fixed; inset: 0; z-index: 70; background: var(--ink); overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .room.open { opacity: 1; visibility: visible; transition: opacity .6s .15s, visibility 0s; }
 .room::before { content: ""; position: fixed; inset: 0; background: radial-gradient(60vw 50vh at 30% 0%, color-mix(in srgb, var(--c, #333) 40%, transparent), transparent 70%); pointer-events: none; }
-.room-inner { position: relative; max-width: var(--max); margin: 0 auto; padding: calc(var(--nav) + 1rem) var(--gutter) 0; min-height: 100%; display: flex; flex-direction: column; }
+.room-top { position: sticky; top: 0; z-index: 3; height: var(--nav); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--gutter); background: rgba(11,11,10,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.room-home { display: inline-flex; align-items: center; gap: .75rem; padding: .35rem .95rem .35rem .45rem; border: 1px solid transparent; border-radius: 999px; background: none; cursor: pointer; font-family: var(--wide); font-weight: 700; font-size: 1rem; letter-spacing: -.01em; transition: border-color .2s, background-color .2s; }
+.room-home:hover, .room-home:focus-visible { border-color: #3A3A37; background: rgba(255,255,255,.03); }
+.arch-ico { width: 1.15rem; height: 1.6rem; flex: none; }
+.arch-ico .o { fill: none; stroke: color-mix(in srgb, var(--c) 45%, var(--white)); stroke-width: 1.3; }
+.arch-ico .i { fill: var(--c); filter: drop-shadow(0 0 5px var(--c)); }
+.room-home .up { font-weight: 600; font-stretch: 112%; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); opacity: 0; transform: translateX(-4px); transition: opacity .3s, transform .3s; }
+.room.scrolled .room-home .up { opacity: 1; transform: none; }
+.room-close { display: inline-flex; align-items: center; gap: .55rem; padding: .55rem 1rem; border-radius: 999px; border: 1px solid #4A4A46; background: none; cursor: pointer; font-family: var(--wide); font-weight: 600; font-size: .82rem; transition: border-color .2s; }
+.room-close:hover { border-color: var(--white); }
+.room-close svg { width: .7rem; height: .7rem; stroke: currentColor; stroke-width: 1.6; fill: none; }
+.room-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: color-mix(in srgb, var(--c) 60%, var(--white)); transform-origin: left; transform: scaleX(var(--rp, 0)); }
+.room-inner { position: relative; max-width: var(--max); margin: 0 auto; padding: 1.25rem var(--gutter) 0; min-height: 100%; display: flex; flex-direction: column; }
 .room-body { display: grid; transform: translateY(24px); transition: opacity .2s, transform .7s .2s cubic-bezier(.2,.7,.1,1); }
 .room.open .room-body { transform: none; }
-.room-hero { min-height: calc(100svh - var(--nav) - 8.5rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--rule); border-radius: 1.25rem; background: rgba(18,18,17,.82); }
+.room-hero { min-height: calc(100svh - var(--nav) - 7.5rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--rule); border-radius: 1.25rem; background: rgba(18,18,17,.82); }
 .room .accent { color: color-mix(in srgb, var(--c) 45%, var(--white)); }
 .more-hint { margin-top: 1.75rem; }
 .rs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.25rem, 4vw, 3.5rem); padding: clamp(2.75rem, 7vh, 4.5rem) clamp(.25rem, 3vw, 3rem); border-bottom: 1px solid var(--rule); }
@@ -282,6 +312,41 @@ body:not(.lamp) .door:hover .aura { opacity: 1; }
 .diagram svg .hatch { fill: url(#hatch); }
 .screen figcaption { margin-top: .9rem; font-style: italic; color: var(--dim); font-size: .95rem; text-align: center; }
 
+
+/* Glow, as in the reference: headlines bloom softly, buttons and dots give off light */
+.hero h1, .story h2, .doors-head h2, .closing h2, .year, .room h2, .rs h3 { text-shadow: 0 0 22px rgba(255,246,228,.26), 0 0 64px rgba(var(--glow), .16); }
+.hero h1 .am, .closing h2 span { text-shadow: 0 0 30px rgba(255,246,228,.06); }
+body:not(.lamp) .hero h1, body:not(.lamp) .closing h2 { text-shadow: 0 0 18px rgba(255,246,228,.14); }
+.pill { box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 10px 34px -8px rgba(255,246,228,.42); }
+.pill:hover { box-shadow: 0 10px 38px -6px rgba(169,195,161,.6); }
+.status::before { filter: drop-shadow(0 0 5px rgba(123,216,143,.9)); }
+.flip { box-shadow: 0 0 34px -6px rgba(255,246,228,.35), 0 18px 40px -18px rgba(var(--glow), .6), inset 0 -3px 0 rgba(0,0,0,.08); }
+
+/* Brass nameplates on the doors, and a tag that follows the cursor */
+.door .plaque { position: absolute; z-index: 2; top: 23%; left: 24%; right: 24%; padding: .45em .3em; border-radius: 2px; background: linear-gradient(160deg, #F7DE9C, #D3A447 45%, #9C7426 70%, #E8C670); box-shadow: 0 2px 5px rgba(0,0,0,.45), inset 0 0 0 1px rgba(120,84,20,.6), inset 0 0 0 3px rgba(255,236,180,.25); font-family: var(--wide); font-weight: 700; font-stretch: 112%; font-size: clamp(.42rem, .62vw, .6rem); line-height: 1.25; letter-spacing: .16em; text-transform: uppercase; text-align: center; color: #4A3410; text-shadow: 0 1px 0 rgba(255,240,200,.55); }
+.enter-pill { position: fixed; z-index: 56; left: 0; top: 0; padding: .45rem .8rem; border-radius: 999px; background: var(--white); color: #000; font-family: var(--wide); font-weight: 600; font-size: .72rem; white-space: nowrap; pointer-events: none; opacity: 0; scale: .85; transition: opacity .2s, scale .2s; box-shadow: 0 0 26px -4px rgba(255,246,228,.6); }
+.enter-pill.on { opacity: 1; scale: 1; }
+
+/* The closing panel, lifted, with a soft green glow at the top */
+.closing .panel { position: relative; padding: clamp(1.75rem, 4.5vh, 3rem) clamp(1.5rem, 4vw, 3.25rem); border: 1px solid var(--rule); border-radius: 1.75rem; background: linear-gradient(180deg, rgba(169,195,161,.09), rgba(14,14,13,.78) 42%); box-shadow: inset 0 1px 0 rgba(169,195,161,.2), 0 50px 120px -70px rgba(169,195,161,.45); overflow: hidden; }
+.closing .panel::before { content: ""; position: absolute; left: -10%; right: 20%; top: -55%; height: 95%; background: radial-gradient(50% 50% at 35% 50%, rgba(169,195,161,.24), transparent 70%); pointer-events: none; }
+.closing .panel > * { position: relative; }
+@media (max-height: 820px) and (min-width: 901px) { .closing .signature { display: none; } }
+
+/* Short laptop screens: the hero still fits in one screen */
+@media (max-height: 820px) and (min-width: 901px) {
+  .hero h1 { margin-top: 1rem; font-size: clamp(2.4rem, 8.4vh, 4.8rem); }
+  .flip { font-size: clamp(1.5rem, 4.8vh, 2.7rem); }
+  .hero-copy { padding: 1rem 0; }
+  .hero-lede { margin-top: 1rem; font-size: 1.02rem; }
+  .hero-actions { margin-top: 1.2rem; }
+  .feats { margin-top: 1.4rem; }
+  .portrait { width: min(100%, 25rem); }
+  .closing .panel { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .closing-grid { margin-top: 1.5rem; }
+  .footbar { margin-top: 1.5rem; }
+}
+
 /* ---------------- Chapters: one screen each on desktop ---------------- */
 @media (min-width: 901px) and (min-height: 620px) {
   .chapter { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav) + 1.5rem); padding-bottom: 2rem; }
@@ -309,7 +374,7 @@ body:not(.lamp) .door:hover .aura { opacity: 1; }
 .closing::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50vw 50vh at 20% 30%, rgba(var(--glow), .12), transparent 70%); opacity: 0; transition: opacity 1s; pointer-events: none; }
 body.lamp .closing::before { opacity: 1; }
 .closing .wrap { position: relative; z-index: 2; }
-.closing h2 { margin: 1.2rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(2.4rem, 5.8vw, 5.2rem); line-height: .98; letter-spacing: -.035em; }
+.closing h2 { margin: 1.2rem 0 0; font-family: var(--wide); font-weight: 700; font-size: clamp(2.2rem, min(5.2vw, 8vh), 4.8rem); line-height: .98; letter-spacing: -.035em; }
 .closing h2 span { display: block; color: #5F5E59; }
 .closing-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; margin-top: clamp(1.75rem, 4vh, 2.75rem); }
 .closing p { max-width: 40ch; color: var(--soft); margin: 0 0 1.75rem; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
@@ -320,10 +385,10 @@ body.lamp .closing::before { opacity: 1; }
 .reach dd { margin: 0; font-family: var(--wide); font-size: .98rem; overflow-wrap: anywhere; }
 .reach a { text-decoration: none; border-bottom: 1px solid #4A4A46; transition: border-color .2s, color .2s; }
 .reach a:hover { color: var(--sage); border-color: var(--sage); }
-.bar { position: relative; z-index: 2; width: calc(100% - 2 * var(--gutter)); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 2rem; max-width: calc(var(--max) - 2 * var(--gutter)); margin: clamp(2.5rem, 6vh, 4rem) auto 0; padding: 1.1rem 0 0; border-top: 1px solid var(--rule); font-family: var(--wide); font-size: .78rem; color: var(--dim); }
-.bar a { text-decoration: none; color: var(--soft); }
-.bar a:hover { color: var(--white); }
-.bar nav { display: flex; gap: 1.5rem; }
+.footbar { position: relative; z-index: 2; width: calc(100% - 2 * var(--gutter)); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 2rem; max-width: calc(var(--max) - 2 * var(--gutter)); margin: clamp(2.5rem, 6vh, 4rem) auto 0; padding: 1.1rem 0 0; border-top: 1px solid var(--rule); font-family: var(--wide); font-size: .78rem; color: var(--dim); }
+.footbar a { text-decoration: none; color: var(--soft); }
+.footbar a:hover { color: var(--white); }
+.footbar nav { display: flex; gap: 1.5rem; }
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1080px) { .links { display: none; } .menu-btn { display: inline-block; } .clock { margin-right: 2.5rem; } }
@@ -339,6 +404,7 @@ body.lamp .closing::before { opacity: 1; }
   .hall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; }
   .scroll-cue { display: none; }
   .room-nav .label { display: none; }
+  .room-home .up { display: none; }
 }
 @media (max-width: 560px) {
   .clock { display: none; }
@@ -360,6 +426,8 @@ body.lamp .closing::before { opacity: 1; }
   .js .arches .base path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
   .js .hero-copy > *, .js .portrait { animation: none; opacity: 1; transform: none; }
   .status::before { animation: none; }
+  .rings circle { animation: none; }
+  .year .strip, .clk .hand { transition: none; }
   .flip.out, .flip.in { animation: none; }
   .hall, .door .leaf, .era, .era.on, .year span, .room, .room-body, .cord, .cord .line, .cord .knob, .door .aura { transition: none !important; }
   .cord.swing { animation: none; }
@@ -371,14 +439,14 @@ body.lamp .closing::before { opacity: 1; }
 <body class="lamp">
 <script>try { if (localStorage.getItem("sidak-lamp") === "off") document.body.classList.remove("lamp"); } catch (e) {}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#F2F1EC" stroke-width="0.8" opacity=".35"/></pattern><radialGradient id="lamp-g"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient></defs></svg>
-<a class="skip" href="#story">Skip to my story</a>
+<a class="skip" href="#story">Skip to my experience</a>
 
 <header class="top">
   <a class="brand" href="#top"><span>✣</span>Sidak Singh</a>
   <nav aria-label="Sections">
     <ul class="links">
       <li><a href="#top" data-nav="top">Home</a></li>
-      <li><a href="#story" data-nav="story">My story</a></li>
+      <li><a href="#story" data-nav="story">My experience</a></li>
       <li><a href="#work" data-nav="work">Projects</a></li>
       <li><a href="#honours" data-nav="honours">Honours</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
@@ -389,7 +457,7 @@ body.lamp .closing::before { opacity: 1; }
 </header>
 
 <nav class="menu" id="menu" aria-label="Sections" hidden data-menu>
-  <a href="#top">Home</a><a href="#story">My story</a><a href="#work">Projects</a><a href="#honours">Honours</a><a href="#contact">Contact</a>
+  <a href="#top">Home</a><a href="#story">My experience</a><a href="#work">Projects</a><a href="#honours">Honours</a><a href="#contact">Contact</a>
   <a href="Sidak_Singh.pdf" download>Download CV</a>
 </nav>
 
@@ -407,6 +475,7 @@ body.lamp .closing::before { opacity: 1; }
       <div class="flip-wrap" aria-live="off">
         <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <span class="flip" data-flip>Backend Engineer</span>
+        <span class="flip-n" aria-hidden="true" data-flip-n>01 / 04</span>
       </div>
       <p class="hero-lede">Third-year computer science student at VIT Chennai. I build backend systems that check their work before anything ships, and I co-founded Lightyear, a live trading terminal on Solana.</p>
       <div class="hero-actions">
@@ -435,11 +504,12 @@ body.lamp .closing::before { opacity: 1; }
     <div class="story-stage">
       <div class="wrap story-grid">
         <div>
-          <span class="label">My story</span>
+          <span class="label">My experience</span>
           <h2 id="story-head">Let's go back in time.</h2>
-          <div class="year" aria-hidden="true" data-year><span>2026</span><span class="next">2025</span><span class="next">2024</span></div>
+          <div class="tunnel" aria-hidden="true"><canvas data-warp></canvas><svg class="rings" viewBox="-100 -100 200 200"><circle class="r3" r="96"/><circle class="r2" r="78"/><circle class="r4" r="62"/><circle class="r1" r="44"/></svg></div>
+          <div class="year" aria-hidden="true" data-year></div>
           <div class="range" data-range>Now · three roles</div>
-          <div class="counter" aria-hidden="true"><span><b data-step>01</b> / 03</span><span class="bar"><i data-bar></i></span></div>
+          <div class="counter" aria-hidden="true"><span class="clk"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6"/><path class="hand" d="M8 4.4V8l2.6 1.6"/></svg></span><span><b data-step>01</b> / 03</span><span class="bar"><i data-bar></i></span></div>
         </div>
         <div class="entries">
           <ol class="era on" data-era data-year="2026" aria-label="2026">
@@ -475,10 +545,10 @@ body.lamp .closing::before { opacity: 1; }
         <p>Each one opens onto the project: what it does, how it's built, and the code.</p>
       </div>
       <div class="hall" data-hall>
-        <button class="door" type="button" data-door="0" style="--c:#2C4A7C" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Lightyear</b><span>Trading · live</span></span></button>
-        <button class="door" type="button" data-door="1" style="--c:#56405F" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>SentinelVault</b><span>Hardware security</span></span></button>
-        <button class="door" type="button" data-door="2" style="--c:#6F8F6A" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Loco Pilot</b><span>Computer vision</span></span></button>
-        <button class="door" type="button" data-door="3" style="--c:#B0552C" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="handle"></span></span></span><span class="plate"><b>Contract Rating</b><span>ML · Solidity</span></span></button>
+        <button class="door" type="button" data-door="0" style="--c:#2C4A7C" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="plaque">Lightyear</span><span class="handle"></span></span></span><span class="plate"><b>Lightyear</b><span>Trading · live</span></span></button>
+        <button class="door" type="button" data-door="1" style="--c:#56405F" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="plaque">SentinelVault</span><span class="handle"></span></span></span><span class="plate"><b>SentinelVault</b><span>Hardware security</span></span></button>
+        <button class="door" type="button" data-door="2" style="--c:#6F8F6A" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="plaque">Loco Pilot</span><span class="handle"></span></span></span><span class="plate"><b>Loco Pilot</b><span>Computer vision</span></span></button>
+        <button class="door" type="button" data-door="3" style="--c:#B0552C" aria-haspopup="dialog"><span class="frame"><span class="aura"></span><span class="light"></span><span class="leaf"><span class="plaque">Contract Rating</span><span class="handle"></span></span></span><span class="plate"><b>Contract Rating</b><span>ML · Solidity</span></span></button>
       </div>
     </div>
   </section>
@@ -514,6 +584,7 @@ body.lamp .closing::before { opacity: 1; }
 <footer class="closing chapter" id="contact">
   <svg class="arches" aria-hidden="true" data-arches><defs><mask id="lamp2"><rect width="100%" height="100%" fill="#000"/><circle data-lamp r="260" cx="-999" cy="-999" fill="url(#lamp-g)"/></mask></defs><g class="base"></g><g class="lit" mask="url(#lamp2)"></g></svg>
   <div class="wrap">
+   <div class="panel">
     <span class="status">Open to internships · Summer 2027</span>
     <h2>Hiring for summer 2027?<span>Let's build it together.</span></h2>
     <div class="closing-grid">
@@ -533,14 +604,26 @@ body.lamp .closing::before { opacity: 1; }
         <div><dt>Based in</dt><dd>Chennai, India · <span data-time2>--:--</span> IST</dd></div>
       </dl>
     </div>
+   </div>
   </div>
-  <div class="bar">
+  <div class="footbar">
     <span>© 2026 Sidak Singh</span>
-    <nav aria-label="Footer"><a href="#story">My story</a><a href="#work">Projects</a><a href="#honours">Honours</a><a href="#top">Back to top</a></nav>
+    <nav aria-label="Footer"><a href="#story">My experience</a><a href="#work">Projects</a><a href="#honours">Honours</a><a href="#top">Back to top</a></nav>
   </div>
 </footer>
 
+<div class="enter-pill" aria-hidden="true" data-enter-pill>Click to enter</div>
+
 <div class="room" role="dialog" aria-modal="true" aria-labelledby="room-title" data-room hidden>
+  <div class="room-top">
+    <button class="room-home" type="button" data-room-home aria-label="Go to the top of this project">
+      <svg class="arch-ico" viewBox="0 0 22 30" aria-hidden="true"><path class="o" d="M1.5 29V12.5C1.5 6.2 6 1.8 11 1c5 .8 9.5 5.2 9.5 11.5V29"/><path class="i" d="M5 29V13.5C5 9.2 7.7 6 11 5.2c3.3.8 6 4 6 8.3V29z"/></svg>
+      <span class="nm" data-room-name>Lightyear</span>
+      <span class="up">Back to top</span>
+    </button>
+    <button class="room-close" type="button" data-close aria-label="Close and go back to the arches"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg>Close</button>
+    <i class="room-progress" aria-hidden="true"></i>
+  </div>
   <div class="room-inner">
     <div class="room-body" data-room-card></div>
     <div class="room-nav">
@@ -881,28 +964,80 @@ body.lamp .closing::before { opacity: 1; }
 
   /* ---------- Flip card: the role ---------- */
   var roles = ["Backend Engineer", "Full-Stack Developer", "AI Researcher", "Founder"];
-  var flip = document.querySelector("[data-flip]"), ri = 0;
+  var flip = document.querySelector("[data-flip]"), flipN = document.querySelector("[data-flip-n]"), ri = 0;
   if (!reduce) setInterval(function () {
     if (document.hidden) return;
     flip.classList.remove("in"); flip.classList.add("out");
     setTimeout(function () {
-      ri = (ri + 1) % roles.length; flip.textContent = roles[ri];
+      ri = (ri + 1) % roles.length; flip.textContent = roles[ri]; flipN.textContent = "0" + (ri + 1) + " / 0" + roles.length;
       flip.classList.remove("out"); void flip.offsetWidth; flip.classList.add("in");
     }, 280);
   }, 2600);
 
   /* ---------- Story: scrolling steps back through the years ---------- */
   var story = document.querySelector(".story"), eras = document.querySelectorAll("[data-era]");
-  var years = document.querySelectorAll(".year span"), stepEl = document.querySelector("[data-step]"), bar = document.querySelector("[data-bar]"), rangeEl = document.querySelector("[data-range]");
+  var yearEl = document.querySelector("[data-year]"), clkHand = document.querySelector(".clk .hand"), strips = [];
+  for (var di = 0; di < 4; di++) {
+    var dg = document.createElement("span"); dg.className = "dg";
+    var st = document.createElement("span"); st.className = "strip";
+    for (var dd = 0; dd < 10; dd++) { var it = document.createElement("i"); it.textContent = dd; st.appendChild(it); }
+    dg.appendChild(st); yearEl.appendChild(dg); strips.push(st);
+  }
+  function showYear(y) { String(y).split("").forEach(function (c, n) { strips[n].style.transform = "translateY(" + (-parseInt(c, 10)) + "em)"; strips[n].style.transitionDelay = (3 - n) * 0.06 + "s"; }); }
+  showYear(2026);
+  var stepEl = document.querySelector("[data-step]"), bar = document.querySelector("[data-bar]"), rangeEl = document.querySelector("[data-range]");
   var ranges = ["Now · three roles", "Two roles, one startup", "Where it started"];
   var pinned = window.matchMedia("(min-width: 901px) and (min-height: 620px)"), lastEra = -1;
   function setEra(k) {
     if (k === lastEra) return; lastEra = k;
     eras.forEach(function (e, i) { e.classList.toggle("on", i === k); e.setAttribute("aria-hidden", i === k ? "false" : "true"); });
-    years.forEach(function (y, i) { y.className = i < k ? "past" : i > k ? "next" : ""; });
+    showYear(eras[k].getAttribute("data-year")); if (clkHand) clkHand.style.transform = "rotate(" + (-k * 120) + "deg)"; if (window.__warp) window.__warp();
     stepEl.textContent = "0" + (k + 1); rangeEl.textContent = ranges[k];
     bar.style.setProperty("--p", (k + 1) / eras.length);
   }
+
+
+  /* ---------- Time tunnel: streaks fly out from the year, and race when the year changes ---------- */
+  (function () {
+    var cv = document.querySelector("[data-warp]"); if (!cv || reduce) return;
+    var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), parts = [], boost = 0, running = false, visible = false;
+    function size() { var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function spawn(p, fresh) { p.a = Math.random() * Math.PI * 2; p.r = fresh ? 30 + Math.random() * 40 : 30 + Math.random() * W * .45; p.v = .25 + Math.random() * .6; p.l = 6 + Math.random() * 16; return p; }
+    for (var n = 0; n < 90; n++) parts.push(spawn({}, false));
+    function frame() {
+      if (!visible || document.hidden) { running = false; return; }
+      ctx.clearRect(0, 0, W, H);
+      var cx = W / 2, cy = H / 2, k = 1 + boost * 14, max = W * .5;
+      boost *= .94;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i]; p.r += p.v * k;
+        if (p.r > max) spawn(p, true);
+        var c = Math.cos(p.a), s2 = Math.sin(p.a), len = p.l * (1 + boost * 5);
+        var al = Math.min(1, (p.r - 30) / 90) * (1 - p.r / max) * (.45 + boost * .5);
+        ctx.strokeStyle = "rgba(240,206,150," + al.toFixed(3) + ")"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx + c * p.r, cy + s2 * p.r); ctx.lineTo(cx + c * (p.r + len), cy + s2 * (p.r + len)); ctx.stroke();
+      }
+      requestAnimationFrame(frame);
+    }
+    function start() { if (!running && visible) { running = true; requestAnimationFrame(frame); } }
+    window.__warp = function () { boost = 1; start(); };
+    size(); window.addEventListener("resize", size);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; start(); }).observe(cv);
+    else { visible = true; start(); }
+    document.addEventListener("visibilitychange", start);
+  })();
+
+  /* ---------- "Click to enter" tag that follows the cursor over a door ---------- */
+  (function () {
+    var pill = document.querySelector("[data-enter-pill]");
+    if (!pill || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.querySelectorAll("[data-door]").forEach(function (d) {
+      d.addEventListener("pointerenter", function () { pill.classList.add("on"); });
+      d.addEventListener("pointerleave", function () { pill.classList.remove("on"); });
+      d.addEventListener("pointermove", function (e) { pill.style.transform = "translate(" + (e.clientX + 16) + "px," + (e.clientY + 18) + "px)"; });
+      d.addEventListener("click", function () { pill.classList.remove("on"); });
+    });
+  })();
 
   /* ---------- Nav highlight ---------- */
   var navLinks = document.querySelectorAll("[data-nav]");
@@ -999,8 +1134,21 @@ body.lamp .closing::before { opacity: 1; }
     card.innerHTML = document.getElementById("p" + i).innerHTML;
     room.style.setProperty("--c", doors[i].style.getPropertyValue("--c"));
     count.innerHTML = "Arch <b>" + (i + 1) + "</b> of 4 · " + names[i];
-    room.scrollTop = 0;
+    roomName.textContent = names[i];
+    toTop(false);
   }
+  var roomName = room.querySelector("[data-room-name]"), roomHome = room.querySelector("[data-room-home]");
+  function toTop(smooth) {
+    room.scrollTo({ top: 0, behavior: smooth && !reduce ? "smooth" : "instant" });
+    room.classList.remove("scrolled"); room.style.setProperty("--rp", 0);
+  }
+  room.addEventListener("scroll", function () {
+    var max = room.scrollHeight - room.clientHeight;
+    room.style.setProperty("--rp", max > 0 ? room.scrollTop / max : 0);
+    room.classList.toggle("scrolled", room.scrollTop > 40);
+  }, { passive: true });
+  roomHome.addEventListener("click", function () { toTop(true); });
+  room.querySelector("[data-close]").addEventListener("click", function () { leave(); });
   function enter(i) {
     if (busy) return; busy = true; opener = doors[i];
     var d = doors[i], hr = hall.getBoundingClientRect(), dr = d.querySelector(".frame").getBoundingClientRect();
@@ -1011,8 +1159,10 @@ body.lamp .closing::before { opacity: 1; }
     var tx = window.innerWidth / 2 - (dr.left + dr.width / 2), ty = window.innerHeight / 2 - (dr.top + dr.height * 0.55);
     setTimeout(function () { if (!reduce) hall.style.transform = "translate(" + tx + "px," + ty + "px) scale(5.5)"; hall.classList.add("enter"); }, t1);
     setTimeout(function () {
-      fill(i); room.hidden = false; void room.offsetWidth; room.classList.add("open"); body.classList.add("locked");
-      room.querySelector("[data-back]").focus(); busy = false;
+      fill(i); room.hidden = false; void room.offsetWidth; toTop(false); room.classList.add("open"); body.classList.add("locked");
+      roomHome.focus({ preventScroll: true });
+      requestAnimationFrame(function () { toTop(false); });
+      busy = false;
     }, t1 + t2);
   }
   function leave() {
@@ -1021,7 +1171,7 @@ body.lamp .closing::before { opacity: 1; }
     var back = reduce ? 0 : 450;
     setTimeout(function () {
       room.hidden = true; hall.style.transform = ""; hall.classList.remove("enter");
-      setTimeout(function () { doors.forEach(function (d) { d.classList.remove("open"); }); busy = false; if (opener) opener.focus(); }, reduce ? 0 : 600);
+      setTimeout(function () { doors.forEach(function (d) { d.classList.remove("open"); }); busy = false; if (opener) opener.focus({ preventScroll: true }); }, reduce ? 0 : 600);
     }, back);
   }
   doors.forEach(function (d, i) { d.addEventListener("click", function () { enter(i); }); });
@@ -1029,7 +1179,7 @@ body.lamp .closing::before { opacity: 1; }
   room.querySelector("[data-next]").addEventListener("click", function () {
     var n = (current + 1) % 4; doors.forEach(function (d) { d.classList.remove("open"); }); doors[n].classList.add("open"); opener = doors[n];
     card.style.opacity = 0;
-    setTimeout(function () { fill(n); card.style.opacity = 1; }, reduce ? 0 : 200);
+    setTimeout(function () { fill(n); card.style.opacity = 1; roomHome.focus({ preventScroll: true }); }, reduce ? 0 : 200);
   });
     document.addEventListener("keydown", function (e) {
     if (room.hidden) return;
