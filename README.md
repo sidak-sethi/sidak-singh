@@ -8,5 +8,6 @@ Files
 - index.html: the whole site (styles and scripts inline)
 - assets/img/sidak.webp: cut-out portrait
 - assets/img/lightyear.webp: screenshot of lightyear.up.railway.app
+- assets/img/og-card.jpg: the preview image shown when the link is shared
 - assets/fonts/: self-hosted fonts
 - Sidak_Singh.pdf: CV linked from the site
